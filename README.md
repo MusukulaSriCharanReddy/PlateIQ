@@ -30,7 +30,7 @@ The menu price is a rumour. A ₹320 biryani can land at ₹250 on one app and �
 - **Browser price alerts** — the watchlist fires a notification (once per watch per day) when a dish hits your target.
 - **Data freshness page** — how much of the ledger is simulated, live or checked, per platform, from what's stored on your device.
 - **Kitchen desk** — for restaurants: fee load per platform, the price ladder and the cut needed to be cheapest.
-- **Restaurant board** — every kitchen that delivers a dish, with its platform rows and cheapest price.
+- **Restaurant board** — every kitchen that delivers a dish, cuisine-matched and shared across platforms, with its platform rows and cheapest price.
 - **Verdict card** — a 1080×1350 PNG for WhatsApp, via the Web Share API or download.
 - **Installable PWA** — manifest, offline shell cache and an install prompt.
 - **Four languages** — English, हिन्दी, తెలుగు and தமிழ் for navigation and the main comparison labels.

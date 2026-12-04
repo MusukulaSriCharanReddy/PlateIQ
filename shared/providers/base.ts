@@ -2,49 +2,38 @@ import type { DishCategory, PlatformId, PlatformProvider, Quote, QuoteInput } fr
 import { between, pick, seeded } from "../lib/rng";
 import { buildQuote, type PricingSpec, type ProviderMeta } from "../engine/pricing";
 
-export const RESTAURANTS: Record<PlatformId, string[]> = {
-  zomato: [
-    "Dum Pukht Lane",
-    "Tandoor Theory",
-    "The Curry Lab",
-    "Copper Pot Kitchen",
-    "Bombay Spice Co.",
-    "Saffron & Smoke",
-  ],
-  swiggy: [
-    "Nawabi Handi",
-    "Spice Route Kitchen",
-    "The Rolling Pin",
-    "Biryani Junction",
-    "Charcoal & Co.",
-    "Masala Mercantile",
-  ],
-  eatsure: [
-    "Rebel Bowl",
-    "Wood-Fired Co.",
-    "Handi House",
-    "Dosa Dock",
-    "Wok This Way",
-    "Patty Palace",
-  ],
-  ondc: [
-    "Ghar Ka Khana",
-    "Annapurna Tiffins",
-    "Local Spice Corner",
-    "Shreeji Kitchen",
-    "Mitti & Masala",
-    "Neighbourhood Tandoor",
-  ],
-  brand: [
-    "Crust & Co.",
-    "Patty Palace",
-    "Handi House",
-    "Dosa Dock",
+/**
+ * Kitchens by cuisine. A kitchen can appear on several platforms — which is
+ * exactly how it works in India — so the restaurant board can show the same
+ * kitchen priced side by side instead of five unrelated names.
+ */
+export const KITCHENS: Record<DishCategory, string[]> = {
+  Biryani: ["Handi House", "Biryani Junction", "Nawabi Handi", "Dum Pukht Lane"],
+  Pizza: ["Crust & Co.", "Wood-Fired Co.", "The Rolling Pin"],
+  Burgers: ["Patty Palace", "Charcoal & Co.", "Crust & Co."],
+  "South Indian": ["Dosa Dock", "Annapurna Tiffins", "Neighbourhood Tandoor"],
+  "North Indian": [
     "Copper Pot",
-    "Wok This Way",
-    "Chaat Chowk",
-    "Roll Republic",
+    "Tandoor Theory",
+    "Masala Mercantile",
+    "Spice Route Kitchen",
+    "The Curry Lab",
+    "Ghar Ka Khana",
+    "Mitti & Masala",
+    "Shreeji Kitchen",
   ],
+  Chinese: ["Wok This Way", "Rebel Bowl", "Saffron & Smoke"],
+  "Street Food": ["Chaat Chowk", "Bombay Spice Co.", "Local Spice Corner"],
+  Rolls: ["Roll Republic", "The Rolling Pin"],
+};
+
+/** Every kitchen name, used by the restaurant directory to list empty slots. */
+export const RESTAURANTS: Record<PlatformId, string[]> = {
+  zomato: Array.from(new Set(Object.values(KITCHENS).flat())),
+  swiggy: Array.from(new Set(Object.values(KITCHENS).flat())),
+  eatsure: Array.from(new Set(Object.values(KITCHENS).flat())),
+  ondc: Array.from(new Set(Object.values(KITCHENS).flat())),
+  brand: Array.from(new Set(Object.values(KITCHENS).flat())),
 };
 
 const BRAND_BY_CATEGORY: Record<DishCategory, string> = {
@@ -63,7 +52,9 @@ function restaurantFor(platformId: PlatformId, input: QuoteInput): string {
     return `${BRAND_BY_CATEGORY[input.dish.category]} (own app)`;
   }
   const random = seeded(`name:${platformId}:${input.dish.id}:${input.city.id}`);
-  return pick(random, RESTAURANTS[platformId]);
+  // A burger brand never serves a dosa: the kitchen is chosen from the dish's
+  // own cuisine, then the platform's seed decides which one.
+  return pick(random, KITCHENS[input.dish.category]);
 }
 
 export function metaFor(

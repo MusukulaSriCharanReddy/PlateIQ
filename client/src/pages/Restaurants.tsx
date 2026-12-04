@@ -109,9 +109,9 @@ export default function Restaurants() {
         </ul>
 
         <p className="mono-label mt-4 leading-relaxed">
-          Kitchen names come from the simulated catalogue · prices include fees, GST and coupons.
-          In this simulation each platform lists its own kitchens, so most cards show a single
-          platform — a partner feed would merge them into one shared directory.
+          Kitchens come from the simulated catalogue and are cuisine-matched: a burger brand never
+          sells a dosa. Where a kitchen lists the dish on several platforms it is priced side by
+          side; a kitchen on one platform only shows a single price.
         </p>
       </main>
 

@@ -89,7 +89,7 @@ export function LiveSettingsSheet({ open, onOpenChange, dish, city, area }: Live
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="w-full overflow-y-auto border-l border-ink bg-paper p-0 sm:max-w-md">
-        <SheetHeader className="space-y-2 border-b border-dashed border-rule-strong bg-paper-2 p-5 pr-12 text-left">
+        <SheetHeader className="shrink-0 space-y-2 border-b border-dashed border-rule-strong bg-paper-2 p-5 pr-12 text-left">
           <p className="mono-label">Data connection</p>
           <SheetTitle className="font-display text-xl leading-tight">Make these prices real</SheetTitle>
           <SheetDescription className="text-[13px] leading-relaxed text-ink-soft">

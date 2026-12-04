@@ -37,7 +37,7 @@ export function DrilldownSheet({ quote, dish, open, onOpenChange, city, comparis
         side="right"
         className="w-full overflow-y-auto border-l border-ink bg-paper p-0 sm:max-w-md"
       >
-        <SheetHeader className="space-y-3 border-b border-dashed border-rule-strong bg-paper-2 p-5 pr-12 text-left">
+        <SheetHeader className="shrink-0 space-y-3 border-b border-dashed border-rule-strong bg-paper-2 p-5 pr-12 text-left">
           <div className="flex items-center gap-2.5">
             <PlatformMark id={quote.platformId} />
             <div>
