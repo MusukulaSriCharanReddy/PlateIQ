@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { ArrowUpRight, Clock, Leaf, Star, Truck } from "lucide-react";
 import { getPlatform } from "@shared/catalogue/platforms";
 import { formatRupees } from "@shared/lib/format";
@@ -18,22 +19,31 @@ export function PlatformCard({ quote, rank, isWinner, maxBar, onSelect }: Platfo
   const platform = getPlatform(quote.platformId);
 
   return (
-    <article
+    <motion.article
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.99 }}
+      transition={{ type: "spring", stiffness: 320, damping: 26 }}
       className={cn(
-        "relative rounded-[3px] border bg-paper-2 p-4 transition-shadow",
+        "relative overflow-hidden rounded-md border bg-paper-2 p-4 transition-shadow",
         isWinner
-          ? "border-ink shadow-[3px_3px_0_rgba(20,18,14,0.9)]"
-          : "border-rule hover:border-rule-strong",
+          ? "border-ink shadow-[3px_3px_0_rgba(22,19,13,0.9)]"
+          : "border-rule hover:border-rule-strong hover:shadow-[0_18px_30px_-24px_rgba(22,19,13,0.6)]",
       )}
     >
-      <div className="flex items-start gap-3">
+      <span
+        aria-hidden
+        className="absolute inset-y-0 left-0 w-[3px]"
+        style={{ backgroundColor: platform.color }}
+      />
+
+      <div className="flex items-start gap-3 pl-1">
         <span className="mt-0.5 w-5 shrink-0 font-mono text-[11px] text-ink-mute tabular">
           {String(rank).padStart(2, "0")}
         </span>
         <PlatformMark id={quote.platformId} />
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2">
-            <h3 className="truncate font-display text-base font-semibold">{platform.name}</h3>
+            <h3 className="truncate font-display text-lg font-semibold">{platform.name}</h3>
             <span
               className={cn(
                 "shrink-0 font-mono text-lg font-semibold tabular",
@@ -61,7 +71,7 @@ export function PlatformCard({ quote, rank, isWinner, maxBar, onSelect }: Platfo
           {quote.rating.toFixed(1)}
         </span>
         {quote.deliveryWaived && (
-          <span className="tag">
+          <span className="tag bg-teal-soft text-teal">
             <Truck className="h-3 w-3" aria-hidden />
             Free delivery
           </span>
@@ -80,7 +90,7 @@ export function PlatformCard({ quote, rank, isWinner, maxBar, onSelect }: Platfo
       </div>
 
       {isWinner && (
-        <span className="stamp absolute -top-2.5 right-3 bg-paper-2 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink">
+        <span className="stamp absolute -top-2.5 right-3 bg-paper-2 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal">
           Cheapest
         </span>
       )}
@@ -93,6 +103,6 @@ export function PlatformCard({ quote, rank, isWinner, maxBar, onSelect }: Platfo
         Full bill
         <ArrowUpRight className="h-3 w-3" aria-hidden />
       </button>
-    </article>
+    </motion.article>
   );
 }

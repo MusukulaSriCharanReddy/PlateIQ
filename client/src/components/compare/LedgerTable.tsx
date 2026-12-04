@@ -105,9 +105,10 @@ export function LedgerTable({ quotes, winnerId, maxBar, onSelect, loading }: Led
                 <th
                   key={quote.platformId}
                   scope="col"
+                  style={{ borderTopColor: platform.color }}
                   className={cn(
-                    "border-b border-l border-rule p-3 text-left align-bottom",
-                    isWinner && "bg-lime/15",
+                    "border-b border-l border-t-[3px] border-rule p-3 text-left align-bottom",
+                    isWinner && "bg-gradient-to-b from-lime/25 to-transparent",
                   )}
                 >
                   <button

@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { getPlatform } from "@shared/catalogue/platforms";
 import { formatRupees } from "@shared/lib/format";
 import type { Comparison } from "@shared/domain";
@@ -12,7 +13,7 @@ export function SampleReceipt({ comparison }: { comparison: Comparison }) {
 
   return (
     <div className="relative mx-auto w-full max-w-[340px]">
-      <div className="paper-card perforated relative rounded-[2px] px-5 py-6 shadow-[0_18px_40px_-24px_rgba(20,18,14,0.45)]">
+      <div className="paper-card perforated relative rounded-sm px-5 py-6 shadow-[0_26px_60px_-30px_rgba(22,19,13,0.55)]">
         <span className="notch -left-1.5 top-1/2 -translate-y-1/2" aria-hidden />
         <span className="notch -right-1.5 top-1/2 -translate-y-1/2" aria-hidden />
 
@@ -31,7 +32,7 @@ export function SampleReceipt({ comparison }: { comparison: Comparison }) {
         <div className="my-4 border-t border-dashed border-rule-strong" />
 
         <ul className="space-y-2.5">
-          {comparison.quotes.map((quote) => {
+          {comparison.quotes.map((quote, index) => {
             const platform = getPlatform(quote.platformId);
             const isWinner = quote.platformId === comparison.winner.platformId;
             return (
@@ -49,10 +50,17 @@ export function SampleReceipt({ comparison }: { comparison: Comparison }) {
                 >
                   {platform.shortName}
                 </span>
-                <span className="h-1 flex-1 overflow-hidden rounded-full bg-paper-3">
-                  <span
-                    className={cn("block h-full", isWinner ? "bg-ink" : "bg-rule-strong")}
-                    style={{ width: `${(quote.total / max) * 100}%` }}
+                <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-paper-3">
+                  <motion.span
+                    initial={{ width: 0 }}
+                    animate={{ width: `${(quote.total / max) * 100}%` }}
+                    transition={{ duration: 0.9, delay: 0.15 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    className={cn(
+                      "block h-full rounded-full",
+                      isWinner
+                        ? "bg-gradient-to-r from-lime-deep to-lime"
+                        : "bg-gradient-to-r from-rule-strong to-ink-mute/70",
+                    )}
                   />
                 </span>
                 <span
@@ -79,7 +87,7 @@ export function SampleReceipt({ comparison }: { comparison: Comparison }) {
               {formatRupees(comparison.winner.total)}
             </p>
           </div>
-          <span className="stamp bg-paper-2 px-2 py-1 font-mono text-[10px] font-semibold text-ink">
+          <span className="stamp bg-paper-2 px-2 py-1 font-mono text-[10px] font-semibold text-teal">
             Cheapest
           </span>
         </div>

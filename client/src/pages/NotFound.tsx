@@ -1,6 +1,8 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
+import { Aurora } from "@/components/site/Aurora";
 import { Wordmark } from "@/components/site/Wordmark";
 
 // Hosting answers this path with HTTP 404 while still serving the app.
@@ -31,6 +33,7 @@ export default function NotFound() {
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden">
+      <Aurora />
       <div
         aria-hidden
         className="grid-paper pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]"
@@ -44,13 +47,18 @@ export default function NotFound() {
       </header>
 
       <main className="container section relative flex flex-1 items-center justify-center">
-        <div className="paper-card perforated relative w-full max-w-[440px] px-6 py-10 text-center shadow-[0_18px_40px_-24px_rgba(20,18,14,0.45)] sm:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 18, rotate: -0.6 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="paper-card perforated relative w-full max-w-[440px] px-6 py-10 text-center shadow-[0_18px_40px_-24px_rgba(22,19,13,0.45)] sm:px-10"
+        >
           <span className="notch -left-1.5 top-1/2 -translate-y-1/2" aria-hidden />
           <span className="notch -right-1.5 top-1/2 -translate-y-1/2" aria-hidden />
 
           <p className="micro">PlateIQ · error slip</p>
 
-          <p className="mt-4 font-mono text-5xl font-semibold leading-none tracking-[-0.04em] tabular">
+          <p className="mt-4 font-mono text-5xl font-semibold leading-none tracking-[-0.04em] text-gradient-warm tabular">
             404
           </p>
 
@@ -79,7 +87,7 @@ export default function NotFound() {
           <p className="mono-label mt-8 leading-relaxed">
             Simulated preview · nothing was charged
           </p>
-        </div>
+        </motion.div>
       </main>
     </div>
   );

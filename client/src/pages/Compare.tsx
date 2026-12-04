@@ -4,6 +4,7 @@ import { Link, useLocation, useParams } from "wouter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { DishSearch } from "@/components/site/DishSearch";
+import { Reveal } from "@/components/motion/Reveal";
 import { VegMark } from "@/components/ui/veg-mark";
 import { VerdictCard } from "@/components/compare/VerdictCard";
 import { LedgerTable } from "@/components/compare/LedgerTable";
@@ -245,9 +246,18 @@ export default function Compare() {
             {loading && (
               <div
                 role="status"
-                className="flex h-[290px] items-center justify-center rounded-[3px] bg-ink"
+                className="relative flex h-[290px] items-center justify-center overflow-hidden rounded-md text-paper"
+                style={{
+                  background: "linear-gradient(135deg, #16130d 0%, #17210f 46%, #0f1a2e 100%)",
+                }}
               >
-                <span className="micro animate-pulse text-paper/50">
+                <div
+                  aria-hidden
+                  className="animate-pulse absolute -left-20 -top-24 h-64 w-64 rounded-full opacity-30 blur-3xl"
+                  style={{ background: "radial-gradient(circle, #ccf250, transparent 70%)" }}
+                />
+                <span className="micro relative flex items-center gap-2 text-paper/60">
+                  <span className="h-1.5 w-1.5 animate-ping rounded-full bg-lime" aria-hidden />
                   Rebuilding the bill…
                 </span>
               </div>
@@ -270,28 +280,32 @@ export default function Compare() {
 
             {!loading && winner && priciest && comparison && (
               <>
-                <VerdictCard
-                  winner={winner}
-                  priciest={priciest}
-                  quantity={quantity}
-                  comparedCount={visibleQuotes.length}
-                  totalCount={comparison.quotes.length}
-                  onViewBill={() => openBill(winner)}
-                />
+                <Reveal y={12}>
+                  <VerdictCard
+                    winner={winner}
+                    priciest={priciest}
+                    quantity={quantity}
+                    comparedCount={visibleQuotes.length}
+                    totalCount={comparison.quotes.length}
+                    onViewBill={() => openBill(winner)}
+                  />
+                </Reveal>
 
                 <section aria-labelledby="ledger-heading">
-                  <div className="flex flex-wrap items-end justify-between gap-3">
-                    <div>
-                      <p className="mono-label">Line by line</p>
-                      <h2 id="ledger-heading" className="font-display text-xl font-bold tracking-[-0.02em] sm:text-2xl">
-                        The ledger
-                      </h2>
-                      <p className="mt-0.5 text-[12px] text-ink-mute">
-                        Every fee, side by side. Tap a column for the full bill.
-                      </p>
+                  <Reveal>
+                    <div className="flex flex-wrap items-end justify-between gap-3">
+                      <div>
+                        <p className="mono-label">Line by line</p>
+                        <h2 id="ledger-heading" className="font-display text-2xl font-bold tracking-[-0.02em] sm:text-[28px]">
+                          The ledger
+                        </h2>
+                        <p className="mt-0.5 text-[12px] text-ink-mute">
+                          Every fee, side by side. Tap a column for the full bill.
+                        </p>
+                      </div>
+                      <CostLegend />
                     </div>
-                    <CostLegend />
-                  </div>
+                  </Reveal>
 
                   <div className="mt-4">
                     <LedgerTable

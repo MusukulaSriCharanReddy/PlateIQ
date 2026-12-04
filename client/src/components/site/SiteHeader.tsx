@@ -1,3 +1,4 @@
+import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 import { Wordmark } from "./Wordmark";
@@ -19,8 +20,11 @@ export function SiteHeader({
   backHref,
   backLabel = "New search",
 }: SiteHeaderProps) {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
+
   return (
-    <header className="sticky top-0 z-30 border-b border-rule bg-paper/92 backdrop-blur-sm">
+    <header className="sticky top-0 z-30 border-b border-rule bg-paper/85 backdrop-blur-md">
       <div className="container flex h-16 items-center gap-3">
         {backHref && (
           <Link
@@ -39,16 +43,16 @@ export function SiteHeader({
         </p>
 
         <div className="ml-auto flex items-center gap-2">
-          <nav aria-label="Main" className="hidden items-center gap-4 sm:flex">
+          <nav aria-label="Main" className="hidden items-center gap-5 sm:flex">
             <a
               href="/#how"
-              className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft transition-colors hover:text-ink"
+              className="underline-sweep font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft transition-colors hover:text-ink"
             >
               How it works
             </a>
             <a
               href="/#fees"
-              className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft transition-colors hover:text-ink"
+              className="underline-sweep font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft transition-colors hover:text-ink"
             >
               Fee anatomy
             </a>
@@ -65,6 +69,12 @@ export function SiteHeader({
           )}
         </div>
       </div>
+
+      <motion.div
+        aria-hidden
+        style={{ scaleX: progress }}
+        className="h-[2px] origin-left bg-gradient-to-r from-lime via-saffron to-chili"
+      />
     </header>
   );
 }

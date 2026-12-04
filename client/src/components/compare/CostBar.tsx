@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import type { Quote } from "@shared/domain";
 import { cn } from "@/lib/utils";
 
@@ -34,25 +35,30 @@ export function CostBar({
 
   return (
     <div
-      className={cn("relative h-2 w-full overflow-hidden rounded-[2px] bg-paper-3", className)}
+      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-paper-3", className)}
       role="img"
       aria-label={`Food ${quote.itemPrice * quote.quantity + quote.addOns}, packaging ${quote.packaging}, delivery ${quote.delivery}, surcharge ${quote.surge}, GST ${quote.tax}, offer minus ${quote.discount}`}
     >
       <div className="flex h-full gap-px">
-        {segments.map((segment) => (
-          <span
+        {segments.map((segment, index) => (
+          <motion.span
             key={segment.key}
             title={`${segment.label}: ₹${segment.value}`}
-            style={{ width: `${segment.value * scale}%`, backgroundColor: segment.color }}
+            initial={{ width: 0 }}
+            animate={{ width: `${segment.value * scale}%` }}
+            transition={{ duration: 0.7, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+            style={{ backgroundColor: segment.color }}
             className="block h-full"
           />
         ))}
       </div>
       {quote.discount > 0 && (
-        <span
+        <motion.span
           title={`Offer ${quote.appliedOffer?.code}: −₹${quote.discount}`}
-          style={{ width: `${quote.discount * scale}%` }}
-          className="absolute right-0 top-0 block h-full bg-lime"
+          initial={{ width: 0 }}
+          animate={{ width: `${quote.discount * scale}%` }}
+          transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute right-0 top-0 block h-full bg-gradient-to-r from-lime to-lime-deep"
         />
       )}
     </div>
@@ -75,7 +81,7 @@ export function CostLegend() {
           <span
             aria-hidden
             style={{ backgroundColor: item.color }}
-            className="h-2 w-2 rounded-[2px] border border-ink/10"
+            className="h-2 w-2 rounded-full border border-ink/10"
           />
           <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-mute">
             {item.label}

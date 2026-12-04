@@ -91,3 +91,19 @@ turned into a product interface.
 - **Wordmark & Logo**: `plate` in heavy Bricolage lowercase, `IQ` set in a lime chip of IBM Plex
   Mono, sitting on a baseline rule like a receipt total.
 - **Signature Brand Color**: Ledger Lime #C9F24D.
+
+## 5. Design revision 2 — "printed ledger, in colour"
+
+- **Typography System**: Fraunces (variable, SOFT 24 / WONK 1, 400–900) for display, Plus Jakarta
+  Sans for UI copy, JetBrains Mono for every figure and micro-label. Fraunces gives the receipt a
+  printed, editorial voice; the geometric sans keeps controls crisp next to it.
+- **Colour Philosophy**: the paper and ink stay, but the palette gains a supporting cast —
+  saffron (peak-hour money), teal (free delivery / network), indigo (delivery fee), chili (surge)
+  and plum. Cost segments are colour-coded rather than grey, so a bill reads at a glance.
+- **Motion**: a page-level fade-and-lift on every route change; staggered headline words; a
+  drifting aurora behind the hero; a floating sample receipt; scroll-reveal for sections; spring
+  hover on cards; bars that draw themselves; a scroll-progress hairline under the header; and a
+  spring-in sticky bar on mobile. All of it collapses under `prefers-reduced-motion`.
+- **Signature Elements (added)**: the marquee receipt strip, the gradient underline under
+  "accounted", platform-coloured column heads in the ledger, and a dark footer that closes the
+  page like the back of a bill.

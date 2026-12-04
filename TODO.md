@@ -53,3 +53,8 @@
       `.lede`, `.section-intro`, `.micro`, `.mono-label`, `.btn*`, `.chip`, `.tag` utilities and
       cost/veg colour tokens; every page (Home, Compare, 404) uses them, 404 restyled to the
       receipt system, shared `SiteFooter`, 3 px card radius and one uppercase tracking scale.
+- [x] Visual upgrade pass: Fraunces + Plus Jakarta Sans + JetBrains Mono type system, expanded
+      palette (saffron/teal/indigo/chili/plum), colour-coded cost bars, drifting aurora hero,
+      marquee receipt strip, staggered scroll reveals, spring card hover, animated bars and
+      count-ups, scroll-progress header line, page transitions and a dark footer — all
+      reduced-motion aware; typecheck clean, 20 tests green, static build verified.

@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { ArrowUpRight, Clock, Star } from "lucide-react";
 import { getPlatform } from "@shared/catalogue/platforms";
 import { formatNumber, formatRupees } from "@shared/lib/format";
@@ -30,14 +31,30 @@ export function VerdictCard({
   const savings = useCountUp(Math.max(priciest.total - winner.total, 0));
 
   return (
-    <section
+    <motion.section
       id="verdict"
       aria-labelledby="verdict-heading"
-      className={`relative scroll-mt-24 overflow-hidden rounded-[3px] bg-ink text-paper ${className ?? ""}`}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className={`relative scroll-mt-24 overflow-hidden rounded-md text-paper ${className ?? ""}`}
+      style={{
+        background: "linear-gradient(135deg, #16130d 0%, #17210f 46%, #0f1a2e 100%)",
+      }}
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        className="pointer-events-none absolute -left-24 -top-32 h-80 w-80 rounded-full opacity-30 blur-3xl"
+        style={{ background: "radial-gradient(circle, #ccf250, transparent 70%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full opacity-25 blur-3xl"
+        style={{ background: "radial-gradient(circle, #0f8f7c, transparent 70%)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
             "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
@@ -53,7 +70,7 @@ export function VerdictCard({
             </p>
             <h2
               id="verdict-heading"
-              className="mt-2 max-w-md font-display text-2xl font-semibold leading-tight text-paper sm:text-[28px]"
+              className="mt-2 max-w-md font-display text-2xl font-semibold leading-[1.1] text-paper sm:text-[30px]"
             >
               <span className="text-lime">{platform.shortName}</span> is the cheapest
               way to get this.
@@ -90,7 +107,7 @@ export function VerdictCard({
             {winner.rating.toFixed(1)}
           </span>
           {winner.appliedOffer && (
-            <span className="tag tag-dark gap-1.5 px-2 py-1 text-[11px]">
+            <span className="tag gap-1.5 bg-saffron/20 px-2 py-1 text-[11px] text-saffron">
               {winner.appliedOffer.code} · −{formatRupees(winner.appliedOffer.discount)}
             </span>
           )}
@@ -102,7 +119,12 @@ export function VerdictCard({
         </div>
       </div>
 
-      <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-paper/15 bg-lime px-5 py-3.5 text-lime-ink sm:px-7">
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.25, duration: 0.45 }}
+        className="relative flex flex-wrap items-center justify-between gap-3 border-t border-paper/15 bg-gradient-to-r from-lime via-lime to-lime-deep px-5 py-3.5 text-lime-ink sm:px-7"
+      >
         <p className="font-mono text-[12px] uppercase tracking-[0.1em] sm:text-[13px]">
           <span className="font-semibold">You save {formatRupees(savings)}</span>
           <span className="opacity-70"> vs {priciestPlatform.shortName} ({formatRupees(priciest.total)})</span>
@@ -115,7 +137,7 @@ export function VerdictCard({
           Full bill
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
         </button>
-      </div>
+      </motion.div>
 
       <div className="relative flex items-center gap-2 border-t border-paper/10 px-5 py-3 sm:px-7">
         <PlatformMark id={winner.platformId} size="sm" />
@@ -123,6 +145,6 @@ export function VerdictCard({
           Simulated quote · {platform.blurb}
         </p>
       </div>
-    </section>
+    </motion.section>
   );
 }

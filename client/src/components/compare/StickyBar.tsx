@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { getPlatform } from "@shared/catalogue/platforms";
 import { formatRupees } from "@shared/lib/format";
@@ -9,7 +10,12 @@ export function StickyBar({ winner, saving }: { winner: Quote | undefined; savin
   const platform = getPlatform(winner.platformId);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink bg-ink px-4 py-2.5 text-paper lg:hidden">
+    <motion.div
+      initial={{ y: 80 }}
+      animate={{ y: 0 }}
+      transition={{ type: "spring", stiffness: 220, damping: 26, delay: 0.2 }}
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-lime/30 bg-ink/95 px-4 py-2.5 text-paper backdrop-blur lg:hidden"
+    >
       <div className="flex items-center gap-3">
         <PlatformMark id={winner.platformId} size="sm" />
         <div className="min-w-0 flex-1">
@@ -27,12 +33,12 @@ export function StickyBar({ winner, saving }: { winner: Quote | undefined; savin
         </div>
         <a
           href="#verdict"
-          className="btn border-paper/30 px-2.5 py-1.5 hover:bg-paper hover:text-ink"
+          className="btn border-paper/30 px-2.5 py-1.5 hover:bg-lime hover:text-lime-ink"
         >
           Verdict
           <ArrowDown className="h-3 w-3" aria-hidden />
         </a>
       </div>
-    </div>
+    </motion.div>
   );
 }
