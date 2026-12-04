@@ -10,6 +10,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import { I18nProvider } from "./lib/i18n";
 import { InstallPrompt } from "./components/site/InstallPrompt";
+import { RouteEffects } from "./components/site/RouteEffects";
 
 const Compare = lazy(() => import("./pages/Compare"));
 const Watchlist = lazy(() => import("./pages/Watchlist"));
@@ -114,6 +115,10 @@ function App() {
         <MotionConfig reducedMotion="user">
           <TooltipProvider>
             <Toaster />
+            <a href="#main" className="skip-link">
+              Skip to content
+            </a>
+            <RouteEffects />
             <PageTransition>
               <Router />
               <InstallPrompt />

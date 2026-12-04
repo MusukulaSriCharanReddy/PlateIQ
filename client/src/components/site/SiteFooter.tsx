@@ -29,25 +29,26 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:gap-y-2">
             {[
               { href: "/watchlist", label: "Watchlist" },
               { href: "/savings", label: "Savings" },
               { href: "/freshness", label: "Data freshness" },
               { href: "/kitchen", label: "Kitchen desk" },
-              { href: "/compare/chicken-biryani", label: "Restaurants" },
+              { href: "/compare/chicken-biryani", label: "Restaurant board" },
+              { href: "/compare/podi-idli", label: "Compare a dish" },
             ].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="underline-sweep font-mono text-[10px] uppercase tracking-[0.14em] text-paper/70 transition-colors hover:text-paper"
+                className="underline-sweep inline-flex min-h-6 items-center font-mono text-[10px] uppercase tracking-[0.14em] text-paper/70 transition-colors hover:text-paper"
               >
                 {item.label}
               </Link>
             ))}
-          </div>
+          </nav>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 sm:flex sm:flex-wrap sm:gap-y-2">
             {PLATFORMS.map((platform) => (
               <span key={platform.id} className="inline-flex items-center gap-2">
                 <span

@@ -185,6 +185,23 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    // React and the animation/UI vendors change far less often than app code,
+    // so keep them in their own long-cacheable chunks instead of one 600 kB file.
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (/node_modules\/(react|react-dom|scheduler|wouter)\//.test(id)) return "react";
+          if (id.includes("framer-motion") || id.includes("motion-dom") || id.includes("motion-utils")) {
+            return "motion";
+          }
+          if (id.includes("@radix-ui") || id.includes("lucide-react") || id.includes("sonner")) {
+            return "ui";
+          }
+          return undefined;
+        },
+      },
+    },
   },
   server: {
     host: true,

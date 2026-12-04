@@ -70,11 +70,12 @@ export function TimingPanel({ dish, city, area, quantity, addOns }: TimingPanelP
       </div>
 
       <figure className="mt-4">
+        <div className="scroll-x -mx-1 px-1 pb-1">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           role="img"
           aria-label={`Cheapest bill by hour of day. Lowest ${formatRupees(min)} at ${best.label}, highest ${formatRupees(max)} at ${worst.label}.`}
-          className="w-full"
+          className="h-auto w-full min-w-[540px]"
         >
           <defs>
             <linearGradient id="timing-fill" x1="0" y1="0" x2="0" y2="1">
@@ -101,7 +102,7 @@ export function TimingPanel({ dish, city, area, quantity, addOns }: TimingPanelP
                 x={x(from) + 4}
                 y={PAD.top + 12}
                 className="font-mono"
-                fontSize="9"
+                fontSize="10"
                 fill="#dd3b26"
               >
                 PEAK
@@ -120,7 +121,7 @@ export function TimingPanel({ dish, city, area, quantity, addOns }: TimingPanelP
                 stroke="#e0d9c8"
                 strokeDasharray="2 4"
               />
-              <text x={PAD.left - 8} y={y(value) + 3} textAnchor="end" fontSize="9" fill="#6d6453" className="font-mono">
+              <text x={PAD.left - 8} y={y(value) + 3} textAnchor="end" fontSize="10" fill="#6d6453" className="font-mono">
                 ₹{Math.round(value)}
               </text>
             </g>
@@ -142,7 +143,7 @@ export function TimingPanel({ dish, city, area, quantity, addOns }: TimingPanelP
                   x={x(point.hour)}
                   y={H - 8}
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="10"
                   fill="#6d6453"
                   className="font-mono"
                 >
@@ -162,10 +163,25 @@ export function TimingPanel({ dish, city, area, quantity, addOns }: TimingPanelP
             strokeDasharray="3 3"
             strokeWidth="1.5"
           />
-          <text x={Math.min(x(now) + 4, W - 40)} y={H - PAD.bottom - 6} fontSize="9" fill="#2e3aa8" className="font-mono">
+          <text x={Math.min(x(now) + 4, W - 40)} y={H - PAD.bottom - 6} fontSize="10" fill="#2e3aa8" className="font-mono">
             NOW
           </text>
         </svg>
+        </div>
+        <figcaption className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-mute">
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-teal" />
+            Cheapest hour
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden className="h-2 w-2 bg-chili/20" />
+            Surge window
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden className="h-3 w-px border-l border-dashed border-indigo" />
+            Now
+          </span>
+        </figcaption>
       </figure>
 
       <div className="mt-3 grid gap-2 sm:grid-cols-3">

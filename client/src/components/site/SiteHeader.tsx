@@ -7,6 +7,7 @@ import { CityPicker } from "./CityPicker";
 import { loadWatches } from "@/lib/watchlist";
 import { useI18n } from "@/lib/i18n";
 import { LanguagePicker } from "./LanguagePicker";
+import { MobileMenu } from "./MobileMenu";
 import type { City } from "@shared/domain";
 
 interface SiteHeaderProps {
@@ -83,7 +84,25 @@ export function SiteHeader({
             </a>
           </nav>
 
-          <LanguagePicker className="hidden sm:inline-flex" />
+          <span className="hidden sm:block">
+            <LanguagePicker />
+          </span>
+
+          <Link
+            href="/watchlist"
+            aria-label={`Watchlist${watched > 0 ? ` (${watched})` : ""}`}
+            className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center border border-rule text-ink-soft transition-colors hover:border-ink hover:text-ink sm:hidden"
+          >
+            <Bell className="h-4 w-4" aria-hidden />
+            {watched > 0 && (
+              <span
+                aria-hidden
+                className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-teal px-1 font-mono text-[9px] leading-none text-paper-2"
+              >
+                {watched}
+              </span>
+            )}
+          </Link>
 
           {city && onLocationChange && (
             <CityPicker
@@ -91,9 +110,11 @@ export function SiteHeader({
               area={area ?? city.areas[0]}
               onChange={onLocationChange}
               compact
-              className="max-w-[9.5rem]"
+              className="max-w-[8rem] sm:max-w-[9.5rem]"
             />
           )}
+
+          <MobileMenu watched={watched} />
         </div>
       </div>
 

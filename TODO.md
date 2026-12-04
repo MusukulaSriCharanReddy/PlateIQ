@@ -71,3 +71,8 @@
 - [x] Shareable 1080×1350 verdict cards, restaurant board, kitchen pricing desk, data freshness page.
 - [x] Four-language UI (English/Hindi/Telugu/Tamil), UTM attribution, labelled sponsored slot.
 - [x] 50 tests passing (engine + receipt parser), typecheck clean, production build verified.
+- [x] Polish pass: mobile nav sheet + watchlist shortcut, per-route titles/descriptions, scroll
+      restore, skip link, print stylesheet, focus-visible rings, arrow-key tabs, responsive timing
+      chart with legend, savings right rail + labelled sample month, hero bands on the new pages,
+      `.select-field` selects, edge-faded table scrollers, vendor chunk splitting.
+- [x] Typecheck clean, 50 tests green, static build without chunk warnings.

@@ -34,16 +34,49 @@ export default function Kitchen() {
     <div className="min-h-screen">
       <SiteHeader backHref="/" backLabel={t("common.newSearch")} />
 
-      <main className="container section">
-        <Reveal>
-          <p className="mono-label">For restaurants</p>
-          <h1 className="section-title max-w-xl">{t("kitchen.title")}</h1>
-          <p className="section-intro mt-2 max-w-2xl">
-            The same dish, seen from the kitchen's side: what each platform charges on top of your
-            menu price, where you land on the price ladder, and how much you would need to cut to
-            be the cheapest option in the neighbourhood.
-          </p>
-        </Reveal>
+      <section className="relative overflow-hidden border-b border-rule bg-paper-2">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full opacity-30 blur-3xl"
+          style={{ background: "radial-gradient(circle, #0f8f7c, transparent 70%)" }}
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -left-16 bottom-0 h-56 w-56 rounded-full opacity-25 blur-3xl"
+          style={{ background: "radial-gradient(circle, #ccf250, transparent 70%)" }}
+        />
+        <div className="container relative section-tight lg:py-12">
+          <Reveal>
+            <p className="mono-label flex items-center gap-2">
+              <ChefHat className="h-3.5 w-3.5 text-teal" aria-hidden />
+              For restaurants
+            </p>
+            <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h1 className="font-display text-3xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[42px]">
+                  {t("kitchen.title")}
+                </h1>
+                <p className="section-intro mt-2 max-w-2xl">
+                  The same dish, seen from the kitchen's side: what each platform charges on top of
+                  your menu price, where you land on the price ladder, and how much you would need
+                  to cut to be the cheapest option in the neighbourhood.
+                </p>
+              </div>
+              <div className="border border-ink bg-ink px-4 py-3 text-paper">
+                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-paper/50">Market spread</p>
+                <p className="font-mono text-2xl font-semibold text-lime tabular">
+                  {formatRupees(comparison.savings)}
+                </p>
+                <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-paper/50">
+                  priciest − cheapest
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <main className="container py-8 lg:py-16">
 
         <div className="mt-5 flex flex-wrap gap-2">
           <label className="flex items-center gap-2">
@@ -51,7 +84,7 @@ export default function Kitchen() {
             <select
               value={dishId}
               onChange={(event) => setDishId(event.target.value)}
-              className="h-9 border border-rule bg-paper-2 px-2 text-[12px] outline-none focus:border-ink"
+              className="select-field h-9 px-2 text-[12px]"
             >
               {DISHES.map((entry) => (
                 <option key={entry.id} value={entry.id}>
@@ -65,7 +98,7 @@ export default function Kitchen() {
             <select
               value={cityId}
               onChange={(event) => setCityId(event.target.value)}
-              className="h-9 border border-rule bg-paper-2 px-2 text-[12px] outline-none focus:border-ink"
+              className="select-field h-9 px-2 text-[12px]"
             >
               {CITIES.map((entry) => (
                 <option key={entry.id} value={entry.id}>
@@ -93,7 +126,7 @@ export default function Kitchen() {
           ))}
         </div>
 
-        <section className="mt-7 overflow-x-auto">
+        <section className="scroll-x mt-7">
           <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
               <tr className="border-b border-ink font-mono text-[9px] uppercase tracking-[0.14em] text-ink-mute">

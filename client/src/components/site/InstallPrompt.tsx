@@ -10,6 +10,7 @@ const DISMISS_KEY = "plateiq.install.dismissed";
 
 export function InstallPrompt() {
   const [event, setEvent] = useState<BeforeInstallPromptEvent | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const [dismissed, setDismissed] = useState(() => {
     try {
       return localStorage.getItem(DISMISS_KEY) === "1";
@@ -27,7 +28,16 @@ export function InstallPrompt() {
     return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
 
-  if (!event || dismissed) return null;
+  // Wait until the visitor has read something before asking for a spot on the
+  // home screen; a banner over the first screen is the fastest way to a "no".
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 520);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (!event || dismissed || !scrolled) return null;
 
   const close = () => {
     setDismissed(true);
@@ -39,7 +49,10 @@ export function InstallPrompt() {
   };
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 z-40 mx-auto flex max-w-md items-center gap-3 border border-ink bg-ink px-4 py-3 text-paper shadow-xl sm:left-auto sm:right-6">
+    <div
+      data-print="hide"
+      className="fixed bottom-20 left-4 right-4 z-40 mx-auto flex max-w-md items-center gap-3 border border-ink bg-ink px-4 py-3 text-paper shadow-xl sm:left-auto sm:right-6 lg:bottom-6"
+    >
       <Download className="h-4 w-4 shrink-0 text-lime" aria-hidden />
       <p className="min-w-0 flex-1 text-[12px] leading-snug">
         Install PlateIQ for one-tap price checks — works offline too.

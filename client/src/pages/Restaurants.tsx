@@ -35,18 +35,39 @@ export default function Restaurants() {
     <div className="min-h-screen">
       <SiteHeader backHref={`/compare/${dish.id}?city=${city.id}&area=${encodeURIComponent(area)}`} backLabel="Back to comparison" />
 
-      <main className="container section">
-        <Reveal>
-          <p className="mono-label">Restaurant board</p>
-          <h1 className="section-title max-w-2xl">
-            {dish.name}, kitchen by kitchen in {city.name}
-          </h1>
-          <p className="section-intro mt-2 max-w-xl">
-            Every kitchen that could deliver this dish to {area}, what each platform charges for it,
-            and where the cheapest version lives. A kitchen listed on one platform only is shown
-            with a single price — that's the only place you can order it.
-          </p>
-        </Reveal>
+      <section className="relative overflow-hidden border-b border-rule bg-paper-2">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full opacity-30 blur-3xl"
+          style={{ background: "radial-gradient(circle, #f2a71b, transparent 70%)" }}
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -left-20 bottom-0 h-64 w-64 rounded-full opacity-25 blur-3xl"
+          style={{ background: "radial-gradient(circle, #2e3aa8, transparent 70%)" }}
+        />
+        <div className="container relative section-tight lg:py-12">
+          <Reveal>
+            <nav aria-label="Breadcrumb" className="mono-label mb-2 flex items-center gap-1.5">
+              <Link href={`/compare/${dish.id}?city=${city.id}&area=${encodeURIComponent(area)}`} className="transition-colors hover:text-ink">
+                {dish.name} ledger
+              </Link>
+              <span aria-hidden>/</span>
+              <span className="text-ink">Kitchens</span>
+            </nav>
+            <h1 className="font-display text-3xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[42px]">
+              {dish.name}, kitchen by kitchen in {city.name}
+            </h1>
+            <p className="section-intro mt-2 max-w-xl">
+              Every kitchen that could deliver this dish to {area}, what each platform charges for it,
+              and where the cheapest version lives. A kitchen listed on one platform only is shown
+              with a single price — that's the only place you can order it.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <main className="container py-8 lg:py-16">
 
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <label className="relative flex-1 sm:max-w-xs">
@@ -62,13 +83,36 @@ export default function Restaurants() {
           <span className="mono-label">{filtered.length} kitchens · {formatRupees(entries[0]?.cheapest.total ?? 0)} cheapest</span>
         </div>
 
+        {filtered.length === 0 && (
+          <div className="paper-card mt-4 flex flex-col items-start gap-3 p-6">
+            <p className="micro">No match</p>
+            <h2 className="font-display text-xl font-semibold">
+              No kitchen in {area} matches “{query}”.
+            </h2>
+            <p className="section-intro max-w-md">
+              Try a shorter search, or clear it to see all {entries.length} kitchens that deliver
+              this dish.
+            </p>
+            <button type="button" onClick={() => setQuery("")} className="btn btn-outline">
+              Clear search
+            </button>
+          </div>
+        )}
+
         <ul className="mt-4 grid gap-2 lg:grid-cols-2">
           {filtered.map((entry, index) => (
             <Reveal key={entry.slug} delay={Math.min(index, 8) * 0.03}>
-              <li className="paper-card flex h-full flex-col p-3.5">
+              <li className="paper-card hover-lift flex h-full flex-col p-3.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <h2 className="truncate font-display text-base font-semibold">{entry.name}</h2>
+                    <h2 className="truncate font-display text-base font-semibold">
+                      {entry.name}
+                      {index === 0 && (
+                        <span className="ml-2 rounded-[3px] bg-lime px-1.5 py-0.5 align-middle font-mono text-[9px] uppercase tracking-[0.1em] text-lime-ink">
+                          Cheapest
+                        </span>
+                      )}
+                    </h2>
                     <p className="mono-label">
                       {entry.rows.length > 1 ? `${entry.rows.length} platforms` : "Single platform"}
                     </p>

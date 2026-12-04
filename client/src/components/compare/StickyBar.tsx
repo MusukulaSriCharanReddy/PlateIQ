@@ -14,6 +14,7 @@ export function StickyBar({ winner, saving }: { winner: Quote | undefined; savin
       initial={{ y: 80 }}
       animate={{ y: 0 }}
       transition={{ type: "spring", stiffness: 220, damping: 26, delay: 0.2 }}
+      data-print="hide"
       className="fixed inset-x-0 bottom-0 z-30 border-t border-lime/30 bg-ink/95 px-4 py-2.5 text-paper backdrop-blur lg:hidden"
     >
       <div className="flex items-center gap-3">

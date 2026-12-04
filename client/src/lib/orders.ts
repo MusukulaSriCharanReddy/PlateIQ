@@ -1,4 +1,7 @@
 import type { Comparison, PlatformId } from "@shared/domain";
+import { compare } from "@shared/providers";
+import { DISHES } from "@shared/catalogue/dishes";
+import { CITIES } from "@shared/catalogue/cities";
 
 const KEY = "plateiq.orders.v1";
 
@@ -16,6 +19,8 @@ export interface OrderLog {
   /** Most expensive bill on the day. */
   priciest: number;
   at: string;
+  /** True for the demo rows written by "Try a sample month". */
+  sample?: boolean;
 }
 
 export function loadOrders(): OrderLog[] {
@@ -56,6 +61,54 @@ export function clearOrders() {
   } catch {
     // Ignore.
   }
+}
+
+/**
+ * Writes three illustrative orders (a fortnight, a week and a day ago) so a
+ * first-time visitor can see what the receipt looks like. Each row is built
+ * from the same pricing engine as a real comparison and marked `sample`, so the
+ * UI never passes it off as real spending.
+ */
+export function logSampleOrders(now = new Date()): OrderLog[] {
+  const picks = [
+    { dish: DISHES[0], city: CITIES[0], daysAgo: 14, hour: 13, platform: 1 },
+    { dish: DISHES[1] ?? DISHES[0], city: CITIES[0], daysAgo: 7, hour: 20, platform: 0 },
+    { dish: DISHES[2] ?? DISHES[0], city: CITIES[1] ?? CITIES[0], daysAgo: 1, hour: 21, platform: 2 },
+  ];
+
+  const entries: OrderLog[] = picks.map((pick, index) => {
+    const comparison = compare({
+      dish: pick.dish,
+      city: pick.city,
+      area: pick.city.areas[0],
+      quantity: 1,
+      addOns: 0,
+      hour: pick.hour,
+    });
+    const quote = comparison.quotes[pick.platform % comparison.quotes.length];
+    const at = new Date(now);
+    at.setDate(at.getDate() - pick.daysAgo);
+    return {
+      id: `sample-${index}-${at.getTime().toString(36)}`,
+      dishId: comparison.dish.id,
+      cityId: comparison.city.id,
+      area: comparison.area,
+      platformId: quote.platformId,
+      paid: quote.total,
+      cheapest: comparison.winner.total,
+      cheapestPlatformId: comparison.winner.platformId,
+      priciest: comparison.priciest.total,
+      at: at.toISOString(),
+      sample: true,
+    };
+  });
+
+  try {
+    localStorage.setItem(KEY, JSON.stringify([...entries, ...loadOrders()].slice(0, 200)));
+  } catch {
+    // Ignore storage failures.
+  }
+  return entries;
 }
 
 export interface MonthSummary {

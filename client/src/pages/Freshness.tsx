@@ -24,15 +24,30 @@ export default function Freshness() {
     <div className="min-h-screen">
       <SiteHeader backHref="/" backLabel={t("common.newSearch")} />
 
-      <main className="container section">
-        <Reveal>
-          <p className="mono-label">Data quality</p>
-          <h1 className="section-title max-w-xl">{t("freshness.title")}</h1>
-          <p className="section-intro mt-2 max-w-2xl">
-            PlateIQ labels every price with where it came from. This page counts what's on your
-            device right now, so you can judge how much of the ledger is real before you trust it.
-          </p>
-        </Reveal>
+      <section className="relative overflow-hidden border-b border-rule bg-paper-2">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-30 blur-3xl"
+          style={{ background: "radial-gradient(circle, #0f8f7c, transparent 70%)" }}
+        />
+        <div className="container relative section-tight lg:py-12">
+          <Reveal>
+            <p className="mono-label flex items-center gap-2">
+              <Radio className="h-3.5 w-3.5 text-teal" aria-hidden />
+              Data quality
+            </p>
+            <h1 className="mt-1 font-display text-3xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[42px]">
+              {t("freshness.title")}
+            </h1>
+            <p className="section-intro mt-2 max-w-2xl">
+              PlateIQ labels every price with where it came from. This page counts what's on your
+              device right now, so you can judge how much of the ledger is real before you trust it.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <main className="container py-8 lg:py-16">
 
         {report && (
           <>

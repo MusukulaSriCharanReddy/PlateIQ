@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronLeft, RotateCcw } from "lucide-react";
+import { ChevronDown, ChevronLeft, RotateCcw, UtensilsCrossed } from "lucide-react";
 import { Link, useLocation, useParams } from "wouter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -77,13 +77,6 @@ export default function Compare() {
     });
     window.history.replaceState(null, "", `/compare/${dish.id}?${next.toString()}`);
   }, [dish, city, area, quantity, addOns]);
-
-  useEffect(() => {
-    if (dish) document.title = `${dish.name} price comparison — PlateIQ`;
-    return () => {
-      document.title = "PlateIQ — Every rupee, accounted for";
-    };
-  }, [dish]);
 
   const { comparison, loading, error, statuses, notices } = useComparison({
     dish: dish ?? null,
@@ -183,7 +176,10 @@ export default function Compare() {
                 {PLATFORMS.length} platforms · fees, surge, GST and coupons included
               </p>
 
-              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+              <div
+                data-print="hide"
+                className="mt-3 flex flex-wrap items-center gap-1.5 [&>a]:h-9 [&>button]:h-9"
+              >
                 <WatchButton
                   dish={dish}
                   city={city}
@@ -194,9 +190,10 @@ export default function Compare() {
                 {comparison && <ShareCardButton comparison={comparison} />}
                 <Link
                   href={`/restaurants/${dish.id}?city=${city.id}&area=${encodeURIComponent(area)}`}
-                  className="btn btn-ghost py-1.5"
+                  className="btn btn-ghost"
                 >
-                  Restaurant board
+                  <UtensilsCrossed className="h-3.5 w-3.5" aria-hidden />
+                  Kitchens
                 </Link>
               </div>
             </div>

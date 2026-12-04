@@ -556,3 +556,105 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Polish: navigation, scrolling and print ---------- */
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    background: var(--color-ink);
+    color: var(--color-lime);
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--color-lime);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: transform 0.18s ease;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
+  /* Horizontal scrollers (charts, wide ledgers) keep their own momentum and a
+     hairline edge so it's obvious there's more to the right. */
+  .scroll-x {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rule-strong) transparent;
+    background:
+      linear-gradient(to right, var(--color-paper-2) 30%, transparent) left / 24px 100% no-repeat,
+      linear-gradient(to left, var(--color-paper-2) 30%, transparent) right / 24px 100% no-repeat;
+  }
+
+  /* Comfortable touch targets without changing the desktop rhythm. */
+  @media (hover: none) and (pointer: coarse) {
+    .chip,
+    .btn {
+      min-height: 36px;
+    }
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    background-image: none !important;
+  }
+
+  header,
+  footer,
+  [data-print="hide"],
+  [role="tablist"] {
+    display: none !important;
+  }
+
+  .paper-card {
+    box-shadow: none !important;
+    border-color: #b9b2a2 !important;
+    break-inside: avoid;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9px;
+    color: #555;
+  }
+}
+
+@layer components {
+  /* Native selects, styled to match the receipt paper rather than the OS. */
+  .select-field {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--color-paper-2);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236d6453' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+    background-size: 12px;
+    border: 1px solid var(--color-rule);
+    padding-right: 1.9rem;
+    transition: border-color 0.15s ease;
+  }
+
+  .select-field:hover {
+    border-color: var(--color-rule-strong);
+  }
+
+  .select-field:focus {
+    border-color: var(--color-ink);
+    outline: none;
+  }
+}

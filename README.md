@@ -102,3 +102,22 @@ There is no account and no server. Settings, checked prices, watchlist, order lo
 ## Design
 
 Receipt Ledger: warm paper (#F7F3EA), near-black ink, and a loud accent — Ledger Lime (#CCF250) — for savings and the winning column, with saffron, teal, indigo and chili carrying the fee lines. Fraunces for display, Plus Jakarta Sans for UI copy, JetBrains Mono for every number; perforated edges, dotted leaders, a rubber-stamp verdict, drifting colour fields and motion that respects `prefers-reduced-motion`.
+
+### Polish pass
+
+- **Mobile navigation:** a full-height sheet behind the header menu — every route with a one-line
+  hint, the watchlist count, language picker and the how-it-works links — plus a badge-carrying
+  watchlist shortcut in the header. No route is desktop-only any more.
+- **Route hygiene:** per-route `document.title` and meta description (`lib/route-meta.ts`),
+  scroll-to-top on navigation, a skip-to-content link, visible focus rings and print styles that
+  strip the header, footer, sticky bar and tool tabs so a comparison prints as a clean receipt.
+- **Charts and tables:** the hourly timing curve scrolls horizontally below `sm` with a 540 px
+  minimum width, larger axis labels and a legend; the kitchen table uses the same edge-faded
+  scroller. Tabs take arrow-key/Home/End focus.
+- **Empty states that teach:** the savings page pairs its empty state with a three-step "how the
+  receipt fills up" card, a "Try a sample month" button (rows are engine-built and labelled
+  `sample`) and a spend-by-platform rail once orders exist.
+- **Consistent page furniture:** Savings, Freshness, Kitchen and Restaurants got receipt-style hero
+  bands with colour fields instead of plain gradients, and native selects now use the `.select-field`
+  chevron styling.
+- **Build:** vendor code split into `react`/`motion`/`ui` chunks, so no chunk trips the 500 kB warning.
