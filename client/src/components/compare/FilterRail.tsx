@@ -69,7 +69,7 @@ export function FilterRail({
   const active = countActiveFilters(filters);
 
   return (
-    <div className="paper-card rounded-[3px] p-4">
+    <div className="paper-card p-4">
       <div className="flex items-baseline justify-between">
         <h2 className="mono-label">Refine</h2>
         <span className="font-mono text-[10px] text-ink-mute">
@@ -87,7 +87,7 @@ export function FilterRail({
               onClick={() => onChange({ ...filters, sort: sort.key })}
               aria-pressed={filters.sort === sort.key}
               className={cn(
-                "px-1 py-1.5 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors",
+                "px-1 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors",
                 index > 0 && "border-l border-rule",
                 filters.sort === sort.key
                   ? "bg-ink text-paper"
@@ -110,7 +110,7 @@ export function FilterRail({
               onClick={() => onChange({ ...filters, maxEta: option.value })}
               aria-pressed={filters.maxEta === option.value}
               className={cn(
-                "flex-1 border py-1 font-mono text-[11px] transition-colors",
+                "flex-1 border py-1 font-mono text-[11px] tracking-[0.06em] transition-colors",
                 filters.maxEta === option.value
                   ? "border-ink bg-ink text-paper"
                   : "border-rule text-ink-soft hover:border-ink",

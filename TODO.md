@@ -49,3 +49,7 @@
 - [x] Typecheck clean (`pnpm check`), 20 unit tests green, dev server declared and serving,
       static build verified.
 - [x] Checkpoint pushed to `origin/main` (20a7599).
+- [x] Spacing/typography/colour pass: shared `.section`/`.section-tight` rhythm, `.section-title`,
+      `.lede`, `.section-intro`, `.micro`, `.mono-label`, `.btn*`, `.chip`, `.tag` utilities and
+      cost/veg colour tokens; every page (Home, Compare, 404) uses them, 404 restyled to the
+      receipt system, shared `SiteFooter`, 3 px card radius and one uppercase tracking scale.

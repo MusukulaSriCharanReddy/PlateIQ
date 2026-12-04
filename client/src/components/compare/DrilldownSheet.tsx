@@ -34,7 +34,7 @@ export function DrilldownSheet({ quote, dish, open, onOpenChange }: DrilldownShe
           <div className="flex items-center gap-2.5">
             <PlatformMark id={quote.platformId} />
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-mute">
+              <p className="mono-label">
                 Full bill
               </p>
               <SheetTitle className="font-display text-lg leading-tight">{platform.name}</SheetTitle>
@@ -45,15 +45,15 @@ export function DrilldownSheet({ quote, dish, open, onOpenChange }: DrilldownShe
           </SheetDescription>
 
           <div className="flex flex-wrap gap-1.5 pt-1">
-            <span className="inline-flex items-center gap-1 rounded-[2px] bg-paper-3 px-1.5 py-0.5 font-mono text-[10px]">
+            <span className="tag">
               <Star className="h-3 w-3" aria-hidden />
               {quote.rating.toFixed(1)} · {formatCompact(quote.ratingCount)} ratings
             </span>
-            <span className="inline-flex items-center gap-1 rounded-[2px] bg-paper-3 px-1.5 py-0.5 font-mono text-[10px]">
+            <span className="tag">
               <Clock className="h-3 w-3" aria-hidden />
               {quote.etaMinutes} min
             </span>
-            <span className="inline-flex items-center gap-1 rounded-[2px] bg-paper-3 px-1.5 py-0.5 font-mono text-[10px]">
+            <span className="tag">
               <MapPin className="h-3 w-3" aria-hidden />
               {quote.distanceKm} km
             </span>
@@ -129,7 +129,7 @@ export function DrilldownSheet({ quote, dish, open, onOpenChange }: DrilldownShe
           <div className="mt-2 space-y-2">
             {SCORE_LABELS.map((entry) => (
               <div key={entry.key} className="flex items-center gap-3">
-                <span className="w-20 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-mute">
+                <span className="mono-label w-20">
                   {entry.label}
                 </span>
                 <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-paper-3">

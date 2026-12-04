@@ -113,7 +113,7 @@ export function DishSearch({
               inputRef.current?.focus();
             }}
             aria-label="Clear search"
-            className="shrink-0 rounded-sm p-1 text-ink-mute transition-colors hover:text-ink"
+            className="shrink-0 rounded-[2px] p-1 text-ink-mute transition-colors hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>

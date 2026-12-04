@@ -13,7 +13,7 @@ export function StickyBar({ winner, saving }: { winner: Quote | undefined; savin
       <div className="flex items-center gap-3">
         <PlatformMark id={winner.platformId} size="sm" />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-paper/55">
+          <p className="micro truncate text-paper/55">
             Cheapest · {platform.shortName}
           </p>
           <p className="font-mono text-lg font-semibold leading-tight text-lime tabular">
@@ -27,7 +27,7 @@ export function StickyBar({ winner, saving }: { winner: Quote | undefined; savin
         </div>
         <a
           href="#verdict"
-          className="inline-flex items-center gap-1 border border-paper/30 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors hover:bg-paper hover:text-ink"
+          className="btn border-paper/30 px-2.5 py-1.5 hover:bg-paper hover:text-ink"
         >
           Verdict
           <ArrowDown className="h-3 w-3" aria-hidden />

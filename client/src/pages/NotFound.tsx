@@ -1,8 +1,7 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle, Home } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
+import { Wordmark } from "@/components/site/Wordmark";
 
 // Hosting answers this path with HTTP 404 while still serving the app.
 const NOT_FOUND_PATH = "/404";
@@ -31,42 +30,57 @@ export default function NotFound() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
-      <Card className="w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-        <CardContent className="pt-8 pb-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="relative">
-              <div className="absolute inset-0 bg-red-100 rounded-full animate-pulse" />
-              <AlertCircle className="relative h-16 w-16 text-red-500" />
-            </div>
-          </div>
+    <div className="relative flex min-h-screen flex-col overflow-hidden">
+      <div
+        aria-hidden
+        className="grid-paper pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]"
+      />
 
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">404</h1>
+      <header className="relative border-b border-rule bg-paper-2">
+        <div className="container flex h-16 items-center">
+          <Wordmark />
+          <p className="ml-3 hidden mono-label md:block">Every rupee, accounted for</p>
+        </div>
+      </header>
 
-          <h2 className="text-xl font-semibold text-slate-700 mb-4">
-            Page Not Found
-          </h2>
+      <main className="container section relative flex flex-1 items-center justify-center">
+        <div className="paper-card perforated relative w-full max-w-[440px] px-6 py-10 text-center shadow-[0_18px_40px_-24px_rgba(20,18,14,0.45)] sm:px-10">
+          <span className="notch -left-1.5 top-1/2 -translate-y-1/2" aria-hidden />
+          <span className="notch -right-1.5 top-1/2 -translate-y-1/2" aria-hidden />
 
-          <p className="text-slate-600 mb-8 leading-relaxed">
-            Sorry, the page you are looking for doesn't exist.
-            <br />
-            It may have been moved or deleted.
+          <p className="micro">PlateIQ · error slip</p>
+
+          <p className="mt-4 font-mono text-5xl font-semibold leading-none tracking-[-0.04em] tabular">
+            404
           </p>
 
-          <div
-            id="not-found-button-group"
-            className="flex flex-col sm:flex-row gap-3 justify-center"
-          >
-            <Button
-              onClick={handleGoHome}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
-            >
-              <Home className="w-4 h-4 mr-2" />
-              Go Home
-            </Button>
+          <h1 className="mt-4 font-display text-2xl font-bold leading-tight">
+            This bill never printed.
+          </h1>
+
+          <p className="section-intro mx-auto mt-2 max-w-sm">
+            The page you asked for isn't on the menu. It may have been moved, renamed, or the
+            link was mistyped.
+          </p>
+
+          <div className="my-6 border-t border-dashed border-rule-strong" />
+
+          <div className="flex flex-col justify-center gap-2 sm:flex-row">
+            <button type="button" onClick={handleGoHome} className="btn btn-primary justify-center">
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+              Back to the search
+            </button>
+            <a href="/#how" className="btn btn-ghost justify-center">
+              How it works
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+            </a>
           </div>
-        </CardContent>
-      </Card>
+
+          <p className="mono-label mt-8 leading-relaxed">
+            Simulated preview · nothing was charged
+          </p>
+        </div>
+      </main>
     </div>
   );
 }

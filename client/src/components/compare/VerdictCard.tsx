@@ -33,7 +33,7 @@ export function VerdictCard({
     <section
       id="verdict"
       aria-labelledby="verdict-heading"
-      className={`relative scroll-mt-24 overflow-hidden rounded-[4px] bg-ink text-paper ${className ?? ""}`}
+      className={`relative scroll-mt-24 overflow-hidden rounded-[3px] bg-ink text-paper ${className ?? ""}`}
     >
       <div
         aria-hidden
@@ -48,7 +48,7 @@ export function VerdictCard({
       <div className="relative p-5 sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/55">
+            <p className="micro text-paper/55">
               Verdict · {winner.area}
             </p>
             <h2
@@ -81,16 +81,16 @@ export function VerdictCard({
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-[2px] bg-paper/10 px-2 py-1 font-mono text-[11px] text-paper/85">
+          <span className="tag tag-dark gap-1.5 px-2 py-1 text-[11px]">
             <Clock className="h-3 w-3" aria-hidden />
             {winner.etaMinutes} min
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-[2px] bg-paper/10 px-2 py-1 font-mono text-[11px] text-paper/85">
+          <span className="tag tag-dark gap-1.5 px-2 py-1 text-[11px]">
             <Star className="h-3 w-3" aria-hidden />
             {winner.rating.toFixed(1)}
           </span>
           {winner.appliedOffer && (
-            <span className="inline-flex items-center gap-1.5 rounded-[2px] bg-paper/10 px-2 py-1 font-mono text-[11px] text-paper/85">
+            <span className="tag tag-dark gap-1.5 px-2 py-1 text-[11px]">
               {winner.appliedOffer.code} · −{formatRupees(winner.appliedOffer.discount)}
             </span>
           )}
@@ -110,7 +110,7 @@ export function VerdictCard({
         <button
           type="button"
           onClick={onViewBill}
-          className="inline-flex items-center gap-1.5 border border-lime-ink/30 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors hover:bg-lime-ink hover:text-lime"
+          className="btn border-lime-ink/30 px-2.5 py-1 hover:bg-lime-ink hover:text-lime"
         >
           Full bill
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -119,7 +119,7 @@ export function VerdictCard({
 
       <div className="relative flex items-center gap-2 border-t border-paper/10 px-5 py-3 sm:px-7">
         <PlatformMark id={winner.platformId} size="sm" />
-        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/45">
+        <p className="micro text-paper/45">
           Simulated quote · {platform.blurb}
         </p>
       </div>

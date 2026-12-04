@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronLeft, RotateCcw } from "lucide-react";
 import { Link, useLocation, useParams } from "wouter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { DishSearch } from "@/components/site/DishSearch";
 import { VegMark } from "@/components/ui/veg-mark";
 import { VerdictCard } from "@/components/compare/VerdictCard";
@@ -143,8 +144,8 @@ export default function Compare() {
 
       {/* Dish header */}
       <section className="border-b border-rule bg-paper-2">
-        <div className="container py-6 lg:py-8">
-          <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-mute">
+        <div className="container section-tight">
+          <nav aria-label="Breadcrumb" className="mono-label mb-3 flex items-center gap-1.5">
             <Link href="/" className="inline-flex items-center gap-1 transition-colors hover:text-ink">
               <ChevronLeft className="h-3 w-3" aria-hidden />
               Search
@@ -164,7 +165,7 @@ export default function Compare() {
               <h1 className="mt-1.5 font-display text-3xl font-extrabold leading-tight tracking-[-0.03em] sm:text-4xl">
                 {dish.name}
               </h1>
-              <p className="mt-1 text-[13px] text-ink-soft">
+              <p className="section-intro mt-1">
                 {quantity} {quantity === 1 ? "portion" : "portions"} ·{" "}
                 {PLATFORMS.length} platforms · fees, surge, GST and coupons included
               </p>
@@ -182,7 +183,7 @@ export default function Compare() {
         </div>
       </section>
 
-      <div className="container py-6 lg:py-8">
+      <div className="container section-tight">
         <div className="grid gap-6 lg:grid-cols-[272px_minmax(0,1fr)] lg:items-start">
           {/* ---------- Rail ---------- */}
           <aside
@@ -194,7 +195,7 @@ export default function Compare() {
                 <span className="font-mono text-[11px] uppercase tracking-[0.12em]">
                   Filters &amp; sort
                   {activeFilters > 0 && (
-                    <span className="ml-2 bg-ink px-1.5 py-0.5 text-[9px] text-lime">{activeFilters}</span>
+                    <span className="ml-2 bg-ink px-1.5 py-0.5 text-[10px] text-lime">{activeFilters}</span>
                   )}
                 </span>
                 <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
@@ -231,9 +232,7 @@ export default function Compare() {
             />
 
             <div className="rounded-[3px] border border-dashed border-rule p-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-mute">
-                How the total is built
-              </p>
+              <p className="mono-label">How the total is built</p>
               <p className="mt-1.5 text-[11px] leading-relaxed text-ink-soft">
                 item × qty + other items + packaging + delivery + surge + GST (5% food, 18%
                 delivery) − best eligible offer. Rounded to the rupee.
@@ -246,22 +245,22 @@ export default function Compare() {
             {loading && (
               <div
                 role="status"
-                className="flex h-[290px] items-center justify-center rounded-[4px] bg-ink/90"
+                className="flex h-[290px] items-center justify-center rounded-[3px] bg-ink"
               >
-                <span className="animate-pulse font-mono text-[10px] uppercase tracking-[0.18em] text-paper/50">
+                <span className="micro animate-pulse text-paper/50">
                   Rebuilding the bill…
                 </span>
               </div>
             )}
 
             {!loading && error && (
-              <div className="paper-card rounded-[3px] p-6">
-                <h2 className="font-display text-lg font-semibold">We couldn't build this comparison</h2>
-                <p className="mt-1 text-[13px] text-ink-soft">{error}</p>
+              <div className="paper-card p-6">
+                <h2 className="font-display text-xl font-semibold">We couldn't build this comparison</h2>
+                <p className="section-intro mt-1">{error}</p>
                 <button
                   type="button"
                   onClick={() => window.location.reload()}
-                  className="mt-3 inline-flex items-center gap-1.5 border border-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em]"
+                  className="btn btn-outline mt-3"
                 >
                   <RotateCcw className="h-3 w-3" aria-hidden />
                   Try again
@@ -283,7 +282,8 @@ export default function Compare() {
                 <section aria-labelledby="ledger-heading">
                   <div className="flex flex-wrap items-end justify-between gap-3">
                     <div>
-                      <h2 id="ledger-heading" className="font-display text-xl font-bold">
+                      <p className="mono-label">Line by line</p>
+                      <h2 id="ledger-heading" className="font-display text-xl font-bold tracking-[-0.02em] sm:text-2xl">
                         The ledger
                       </h2>
                       <p className="mt-0.5 text-[12px] text-ink-mute">
@@ -319,7 +319,7 @@ export default function Compare() {
                     </div>
                   </div>
 
-                  <p className="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-ink-mute">
+                  <p className="mono-label mt-4 leading-relaxed">
                     Simulated quotes · sorted by {filters.sort} · generated{" "}
                     {new Date(comparison.generatedAt).toLocaleTimeString("en-IN", {
                       hour: "2-digit",
@@ -331,12 +331,10 @@ export default function Compare() {
             )}
 
             {!loading && comparison && visibleQuotes.length === 0 && (
-              <div className="paper-card rounded-[3px] p-6 sm:p-8">
+              <div className="paper-card p-6 sm:p-8">
                 <p className="mono-label">No match</p>
-                <h2 className="mt-1.5 font-display text-2xl font-bold">
-                  Nothing survives those filters.
-                </h2>
-                <p className="mt-2 max-w-md text-[13px] leading-relaxed text-ink-soft">
+                <h2 className="section-title">Nothing survives those filters.</h2>
+                <p className="section-intro mt-2 max-w-md">
                   All {comparison.quotes.length} platforms were filtered out — usually the ETA cap
                   or the free-delivery requirement is doing it. Loosen one, or try a nearby dish.
                 </p>
@@ -344,7 +342,7 @@ export default function Compare() {
                 <button
                   type="button"
                   onClick={() => setFilters({ ...DEFAULT_FILTERS })}
-                  className="mt-4 inline-flex items-center gap-1.5 border border-ink bg-ink px-3 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-paper transition-colors hover:bg-lime hover:text-lime-ink"
+                  className="btn btn-primary mt-4"
                 >
                   <RotateCcw className="h-3 w-3" aria-hidden />
                   Reset filters
@@ -358,14 +356,14 @@ export default function Compare() {
                         key={item.id}
                         type="button"
                         onClick={() => openDish(item)}
-                        className="inline-flex items-center gap-1.5 border border-rule px-2.5 py-1 text-[12px] transition-colors hover:border-ink"
+                        className="chip"
                       >
                         <VegMark veg={item.veg} className="h-2.5 w-2.5" />
                         {item.name}
                       </button>
                     ))}
                   </div>
-                  <p className="mt-4 mono-label mb-2">Other cities</p>
+                  <p className="mono-label mb-2 mt-6">Other cities</p>
                   <div className="flex flex-wrap gap-1.5">
                     {CITIES.filter((item) => item.id !== city.id)
                       .slice(0, 4)
@@ -374,7 +372,7 @@ export default function Compare() {
                           key={item.id}
                           type="button"
                           onClick={() => handleLocation(item, item.areas[0])}
-                          className="border border-rule px-2.5 py-1 font-mono text-[11px] transition-colors hover:border-ink"
+                          className="chip chip-mono"
                         >
                           {item.name}
                         </button>
@@ -392,6 +390,7 @@ export default function Compare() {
         winner={loading ? undefined : winner}
         saving={priciest && winner ? priciest.total - winner.total : 0}
       />
+      <SiteFooter />
     </div>
   );
 }

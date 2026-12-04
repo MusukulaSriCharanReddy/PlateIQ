@@ -32,7 +32,7 @@ export function SavingsCalculator({
   const saving = winner && priciest ? priciest.total - winner.total : 0;
 
   return (
-    <div className="paper-card rounded-[3px] p-4">
+    <div className="paper-card p-4">
       <h2 className="mono-label">Savings calculator</h2>
       <p className="mt-1.5 text-[12px] leading-snug text-ink-mute">
         Fees and coupons move with the cart — see how the winner changes.
@@ -124,7 +124,7 @@ export function SavingsCalculator({
               {saving > 0 ? `Saves ${formatRupees(saving)} vs the priciest app` : "All apps cost the same"}
             </p>
             {winner.appliedOffer && (
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-mute">
+              <p className="mt-1 mono-label">
                 {winner.appliedOffer.code} applied
               </p>
             )}

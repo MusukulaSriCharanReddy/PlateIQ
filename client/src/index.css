@@ -21,6 +21,13 @@
   --color-lime-ink: #1b2400;
   --color-clay: #c2542b;
   --color-clay-soft: #f3e2d8;
+  --color-veg: #1a7f37;
+  --color-nonveg: #b3261e;
+  --color-cost-food: #14120e;
+  --color-cost-packaging: #7a7263;
+  --color-cost-delivery: #a89f8c;
+  --color-cost-surge: #c2542b;
+  --color-cost-tax: #d8d2c4;
 
   --radius-sm: 2px;
   --radius-md: 3px;
@@ -177,8 +184,34 @@
 
   /* ---------- Receipt primitives ---------- */
 
+  /* Section rhythm: every page-level band uses one of these two paddings. */
+  .section {
+    @apply py-12 lg:py-16;
+  }
+
+  .section-tight {
+    @apply py-6 lg:py-8;
+  }
+
   .mono-label {
     @apply font-mono text-[10px] uppercase tracking-[0.14em] text-ink-mute;
+  }
+
+  /* Wide-tracked micro caps for hero eyebrows and receipt headers. */
+  .micro {
+    @apply font-mono text-[10px] uppercase tracking-[0.18em] text-ink-mute;
+  }
+
+  .section-title {
+    @apply mt-1.5 font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-balance sm:text-[28px];
+  }
+
+  .section-intro {
+    @apply text-[13px] leading-relaxed text-ink-soft;
+  }
+
+  .lede {
+    @apply text-[15px] leading-relaxed text-ink-soft sm:text-base;
   }
 
   .tabular {
@@ -234,7 +267,47 @@
   .paper-card {
     background: var(--color-paper-2);
     border: 1px solid var(--color-rule);
+    border-radius: var(--radius-md);
     box-shadow: 0 1px 0 rgba(20, 18, 14, 0.04);
+  }
+
+  /* ---------- Actions ---------- */
+
+  .btn {
+    display: inline-flex;
+    @apply items-center gap-2 border font-mono text-[11px] uppercase tracking-[0.12em] transition-colors;
+  }
+
+  .btn-primary {
+    @apply border-ink bg-ink px-4 py-2.5 text-paper hover:bg-lime hover:text-lime-ink;
+  }
+
+  .btn-outline {
+    @apply border-ink bg-transparent px-3 py-2 text-ink hover:bg-ink hover:text-paper;
+  }
+
+  .btn-ghost {
+    @apply border-rule bg-paper-2 px-3 py-2 text-ink-soft hover:border-ink hover:text-ink;
+  }
+
+  /* ---------- Chips & tags ---------- */
+
+  .chip {
+    display: inline-flex;
+    @apply items-center gap-1.5 border border-rule bg-paper-2 px-2.5 py-1 text-[12px] leading-none text-ink transition-colors hover:border-ink;
+  }
+
+  .chip-mono {
+    @apply font-mono text-[11px];
+  }
+
+  .tag {
+    display: inline-flex;
+    @apply items-center gap-1 rounded-[2px] bg-paper-3 px-1.5 py-0.5 font-mono text-[10px] leading-none text-ink-soft;
+  }
+
+  .tag-dark {
+    @apply bg-paper/10 text-paper/85;
   }
 
   /* Rubber-stamp verdict badge */

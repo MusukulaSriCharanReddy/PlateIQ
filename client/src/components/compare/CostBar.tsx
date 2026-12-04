@@ -11,11 +11,11 @@ interface Segment {
 export function segmentsFor(quote: Quote): Segment[] {
   const food = quote.itemPrice * quote.quantity + quote.addOns;
   return [
-    { key: "food", label: "Food", value: food, color: "#14120E" },
-    { key: "packaging", label: "Packaging", value: quote.packaging, color: "#7A7263" },
-    { key: "delivery", label: "Delivery", value: quote.delivery, color: "#A89F8C" },
-    { key: "surge", label: "Surge", value: quote.surge, color: "#C2542B" },
-    { key: "tax", label: "GST", value: quote.tax, color: "#D8D2C4" },
+    { key: "food", label: "Food", value: food, color: "var(--color-cost-food)" },
+    { key: "packaging", label: "Packaging", value: quote.packaging, color: "var(--color-cost-packaging)" },
+    { key: "delivery", label: "Delivery", value: quote.delivery, color: "var(--color-cost-delivery)" },
+    { key: "surge", label: "Surge", value: quote.surge, color: "var(--color-cost-surge)" },
+    { key: "tax", label: "GST", value: quote.tax, color: "var(--color-cost-tax)" },
   ].filter((segment) => segment.value > 0);
 }
 
@@ -34,7 +34,7 @@ export function CostBar({
 
   return (
     <div
-      className={cn("relative h-2 w-full overflow-hidden rounded-[1px] bg-paper-3", className)}
+      className={cn("relative h-2 w-full overflow-hidden rounded-[2px] bg-paper-3", className)}
       role="img"
       aria-label={`Food ${quote.itemPrice * quote.quantity + quote.addOns}, packaging ${quote.packaging}, delivery ${quote.delivery}, surcharge ${quote.surge}, GST ${quote.tax}, offer minus ${quote.discount}`}
     >
@@ -61,12 +61,12 @@ export function CostBar({
 
 export function CostLegend() {
   const items = [
-    { label: "Food", color: "#14120E" },
-    { label: "Packaging", color: "#7A7263" },
-    { label: "Delivery", color: "#A89F8C" },
-    { label: "Surge", color: "#C2542B" },
-    { label: "GST", color: "#D8D2C4" },
-    { label: "Offer", color: "#C9F24D" },
+    { label: "Food", color: "var(--color-cost-food)" },
+    { label: "Packaging", color: "var(--color-cost-packaging)" },
+    { label: "Delivery", color: "var(--color-cost-delivery)" },
+    { label: "Surge", color: "var(--color-cost-surge)" },
+    { label: "GST", color: "var(--color-cost-tax)" },
+    { label: "Offer", color: "var(--color-lime)" },
   ];
   return (
     <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
@@ -75,7 +75,7 @@ export function CostLegend() {
           <span
             aria-hidden
             style={{ backgroundColor: item.color }}
-            className="h-2 w-2 rounded-[1px] border border-ink/10"
+            className="h-2 w-2 rounded-[2px] border border-ink/10"
           />
           <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-mute">
             {item.label}

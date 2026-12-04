@@ -17,13 +17,13 @@ export function SampleReceipt({ comparison }: { comparison: Comparison }) {
         <span className="notch -right-1.5 top-1/2 -translate-y-1/2" aria-hidden />
 
         <div className="text-center">
-          <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute">
+          <p className="micro">
             PlateIQ · sample bill
           </p>
           <p className="mt-1.5 font-display text-lg font-semibold leading-tight">
             {comparison.dish.name}
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-mute">
+          <p className="mono-label">
             {comparison.dish.code} · {comparison.city.name} / {comparison.area}
           </p>
         </div>
@@ -39,11 +39,11 @@ export function SampleReceipt({ comparison }: { comparison: Comparison }) {
                 <span
                   aria-hidden
                   style={{ backgroundColor: platform.color }}
-                  className="h-2.5 w-2.5 shrink-0 rounded-[1px]"
+                  className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
                 />
                 <span
                   className={cn(
-                    "w-14 shrink-0 font-mono text-[11px] uppercase tracking-[0.06em]",
+                    "w-14 shrink-0 font-mono text-[11px] uppercase tracking-[0.12em]",
                     isWinner ? "font-semibold text-ink" : "text-ink-soft",
                   )}
                 >
@@ -79,12 +79,12 @@ export function SampleReceipt({ comparison }: { comparison: Comparison }) {
               {formatRupees(comparison.winner.total)}
             </p>
           </div>
-          <span className="stamp bg-paper-2 px-2 py-1 font-mono text-[9px] font-semibold text-ink">
+          <span className="stamp bg-paper-2 px-2 py-1 font-mono text-[10px] font-semibold text-ink">
             Cheapest
           </span>
         </div>
 
-        <p className="mt-4 text-center font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-ink-mute">
+        <p className="mono-label mt-4 text-center leading-relaxed">
           Simulated quote · fees, surge &amp; offers included
         </p>
       </div>

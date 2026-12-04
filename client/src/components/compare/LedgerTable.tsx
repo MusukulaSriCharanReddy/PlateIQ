@@ -119,7 +119,7 @@ export function LedgerTable({ quotes, winnerId, maxBar, onSelect, loading }: Led
                     <span className="flex w-full items-center justify-between">
                       <PlatformMark id={quote.platformId} />
                       {isWinner && (
-                        <span className="rounded-[2px] bg-ink px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-lime">
+                        <span className="tag bg-ink text-lime">
                           Lowest
                         </span>
                       )}
@@ -167,7 +167,7 @@ export function LedgerTable({ quotes, winnerId, maxBar, onSelect, loading }: Led
                       )}
                     >
                       {value === 0 && row.freeWhenZero ? (
-                        <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#1a7f37]">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-veg">
                           {row.key === "delivery" ? "Free" : "None"}
                         </span>
                       ) : (

@@ -33,7 +33,7 @@ export function PlatformCard({ quote, rank, isWinner, maxBar, onSelect }: Platfo
         <PlatformMark id={quote.platformId} />
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2">
-            <h3 className="truncate font-display text-[15px] font-semibold">{platform.name}</h3>
+            <h3 className="truncate font-display text-base font-semibold">{platform.name}</h3>
             <span
               className={cn(
                 "shrink-0 font-mono text-lg font-semibold tabular",
@@ -52,35 +52,35 @@ export function PlatformCard({ quote, rank, isWinner, maxBar, onSelect }: Platfo
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-1.5 pl-8">
-        <span className="inline-flex items-center gap-1 rounded-[2px] bg-paper-3 px-1.5 py-0.5 font-mono text-[10px]">
+        <span className="tag">
           <Clock className="h-3 w-3" aria-hidden />
           {quote.etaMinutes} min
         </span>
-        <span className="inline-flex items-center gap-1 rounded-[2px] bg-paper-3 px-1.5 py-0.5 font-mono text-[10px]">
+        <span className="tag">
           <Star className="h-3 w-3" aria-hidden />
           {quote.rating.toFixed(1)}
         </span>
         {quote.deliveryWaived && (
-          <span className="inline-flex items-center gap-1 rounded-[2px] bg-paper-3 px-1.5 py-0.5 font-mono text-[10px]">
+          <span className="tag">
             <Truck className="h-3 w-3" aria-hidden />
             Free delivery
           </span>
         )}
         {quote.pureVeg && (
-          <span className="inline-flex items-center gap-1 rounded-[2px] bg-paper-3 px-1.5 py-0.5 font-mono text-[10px]">
+          <span className="tag">
             <Leaf className="h-3 w-3" aria-hidden />
             Pure veg
           </span>
         )}
         {quote.appliedOffer && (
-          <span className="inline-flex items-center gap-1 rounded-[2px] bg-lime/60 px-1.5 py-0.5 font-mono text-[10px]">
+          <span className="tag bg-lime/60">
             {quote.appliedOffer.code} −{formatRupees(quote.appliedOffer.discount)}
           </span>
         )}
       </div>
 
       {isWinner && (
-        <span className="stamp absolute -top-2.5 right-3 bg-paper-2 px-2 py-0.5 font-mono text-[9px] font-semibold text-ink">
+        <span className="stamp absolute -top-2.5 right-3 bg-paper-2 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink">
           Cheapest
         </span>
       )}
@@ -88,7 +88,7 @@ export function PlatformCard({ quote, rank, isWinner, maxBar, onSelect }: Platfo
       <button
         type="button"
         onClick={onSelect}
-        className="mt-3 ml-8 inline-flex items-center gap-1 border-b border-ink pb-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink transition-opacity hover:opacity-60"
+        className="mono-label mt-3 ml-8 inline-flex items-center gap-1 border-b border-ink pb-0.5 text-ink transition-opacity hover:opacity-60"
       >
         Full bill
         <ArrowUpRight className="h-3 w-3" aria-hidden />

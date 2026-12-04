@@ -34,7 +34,7 @@ export function SiteHeader({
 
         <Wordmark />
 
-        <p className="ml-3 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-ink-mute md:block">
+        <p className="mono-label ml-3 hidden md:block">
           Every rupee, accounted for
         </p>
 

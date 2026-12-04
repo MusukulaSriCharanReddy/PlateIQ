@@ -61,7 +61,7 @@ export function CityPicker({ city, area, onChange, compact, className }: CityPic
                 )}
               >
                 <span className="font-display text-sm font-semibold">{item.name}</span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-mute">
+                <span className="mono-label">
                   {item.state}
                 </span>
               </button>
@@ -81,7 +81,7 @@ export function CityPicker({ city, area, onChange, compact, className }: CityPic
                   setOpen(false);
                 }}
                 className={cn(
-                  "border px-2.5 py-1 font-mono text-[11px] transition-colors",
+                  "border px-2.5 py-1 font-mono text-[11px] tracking-[0.06em] transition-colors",
                   item === area
                     ? "border-ink bg-ink text-paper"
                     : "border-rule hover:border-ink",
