@@ -5,6 +5,8 @@ import { Link } from "wouter";
 import { Wordmark } from "./Wordmark";
 import { CityPicker } from "./CityPicker";
 import { loadWatches } from "@/lib/watchlist";
+import { useI18n } from "@/lib/i18n";
+import { LanguagePicker } from "./LanguagePicker";
 import type { City } from "@shared/domain";
 
 interface SiteHeaderProps {
@@ -25,6 +27,7 @@ export function SiteHeader({
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
   const [watched, setWatched] = useState(0);
+  const { t } = useI18n();
 
   useEffect(() => {
     const refresh = () => setWatched(loadWatches().length);
@@ -59,7 +62,7 @@ export function SiteHeader({
               className="underline-sweep inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft transition-colors hover:text-ink"
             >
               <Bell className="h-3.5 w-3.5" aria-hidden />
-              Watchlist
+              {t("nav.watchlist")}
               {watched > 0 && (
                 <span className="rounded-full bg-teal px-1.5 py-0.5 text-[9px] leading-none text-paper-2">
                   {watched}
@@ -70,15 +73,17 @@ export function SiteHeader({
               href="/#how"
               className="underline-sweep font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft transition-colors hover:text-ink"
             >
-              How it works
+              {t("nav.how")}
             </a>
             <a
               href="/#fees"
               className="underline-sweep font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft transition-colors hover:text-ink"
             >
-              Fee anatomy
+              {t("nav.fees")}
             </a>
           </nav>
+
+          <LanguagePicker className="hidden sm:inline-flex" />
 
           {city && onLocationChange && (
             <CityPicker

@@ -162,6 +162,11 @@ export interface QuoteInput {
   quantity: number;
   /** Extra items added to the cart, in rupees, applied equally on every platform. */
   addOns: number;
+  /**
+   * Hour of the day (0–23). When set, surge follows the time-of-day model
+   * instead of the random roll, which is what powers the hourly price curve.
+   */
+  hour?: number;
 }
 
 export interface PlatformProvider {

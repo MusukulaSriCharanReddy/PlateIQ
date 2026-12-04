@@ -8,9 +8,15 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import { I18nProvider } from "./lib/i18n";
+import { InstallPrompt } from "./components/site/InstallPrompt";
 
 const Compare = lazy(() => import("./pages/Compare"));
 const Watchlist = lazy(() => import("./pages/Watchlist"));
+const Savings = lazy(() => import("./pages/Savings"));
+const Freshness = lazy(() => import("./pages/Freshness"));
+const Kitchen = lazy(() => import("./pages/Kitchen"));
+const Restaurants = lazy(() => import("./pages/Restaurants"));
 
 function Router() {
   return (
@@ -42,6 +48,58 @@ function Router() {
           <Watchlist />
         </Suspense>
       </Route>
+      <Route path="/savings">
+        <Suspense
+          fallback={
+            <div className="flex min-h-screen items-center justify-center">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
+                Opening your receipt…
+              </p>
+            </div>
+          }
+        >
+          <Savings />
+        </Suspense>
+      </Route>
+      <Route path="/freshness">
+        <Suspense
+          fallback={
+            <div className="flex min-h-screen items-center justify-center">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
+                Counting the data…
+              </p>
+            </div>
+          }
+        >
+          <Freshness />
+        </Suspense>
+      </Route>
+      <Route path="/kitchen">
+        <Suspense
+          fallback={
+            <div className="flex min-h-screen items-center justify-center">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
+                Pricing the desk…
+              </p>
+            </div>
+          }
+        >
+          <Kitchen />
+        </Suspense>
+      </Route>
+      <Route path="/restaurants/:dishId">
+        <Suspense
+          fallback={
+            <div className="flex min-h-screen items-center justify-center">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
+                Finding the kitchens…
+              </p>
+            </div>
+          }
+        >
+          <Restaurants />
+        </Suspense>
+      </Route>
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>
@@ -51,16 +109,19 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="light">
+      <I18nProvider>
+        <ThemeProvider defaultTheme="light">
         <MotionConfig reducedMotion="user">
           <TooltipProvider>
             <Toaster />
             <PageTransition>
               <Router />
+              <InstallPrompt />
             </PageTransition>
           </TooltipProvider>
         </MotionConfig>
-      </ThemeProvider>
+        </ThemeProvider>
+      </I18nProvider>
     </ErrorBoundary>
   );
 }

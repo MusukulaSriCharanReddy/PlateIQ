@@ -1,5 +1,7 @@
 import { PLATFORMS } from "@shared/catalogue/platforms";
+import { Link } from "wouter";
 import { Wordmark } from "./Wordmark";
+import { LanguagePicker } from "./LanguagePicker";
 
 /** Shared footer so every page closes with the same brand block. */
 export function SiteFooter() {
@@ -21,10 +23,28 @@ export function SiteFooter() {
           <div>
             <Wordmark asLink={false} size="lg" tone="light" />
             <p className="mt-3 max-w-md text-[12px] leading-relaxed text-paper/60">
-              A comparison layer for food delivery in India. This preview runs on a seeded,
-              simulated catalogue — fees, surge and offers are generated, not scraped from live
-              platforms.
+              A comparison layer for food delivery in India. Prices are simulated by default,
+              live from ONDC when you connect a gateway, or checked by you and other diners —
+              every quote says which. Nothing is scraped from closed apps.
             </p>
+          </div>
+
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            {[
+              { href: "/watchlist", label: "Watchlist" },
+              { href: "/savings", label: "Savings" },
+              { href: "/freshness", label: "Data freshness" },
+              { href: "/kitchen", label: "Kitchen desk" },
+              { href: "/compare/chicken-biryani", label: "Restaurants" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="underline-sweep font-mono text-[10px] uppercase tracking-[0.14em] text-paper/70 transition-colors hover:text-paper"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
 
           <div className="flex flex-wrap gap-x-6 gap-y-2">
@@ -47,9 +67,12 @@ export function SiteFooter() {
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/45">
             Built for the bill, not the menu
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime/70">
-            Every rupee, accounted for
-          </p>
+          <div className="flex items-center gap-4">
+            <LanguagePicker tone="dark" />
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime/70">
+              Every rupee, accounted for
+            </p>
+          </div>
         </div>
       </div>
     </footer>

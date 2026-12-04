@@ -3,10 +3,11 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { getPlatform } from "@shared/catalogue/platforms";
 import { orderLink } from "@shared/catalogue/links";
 import { formatCompact, formatRupees } from "@shared/lib/format";
-import type { City, Dish, Quote } from "@shared/domain";
+import type { City, Comparison, Dish, Quote } from "@shared/domain";
 import { cn } from "@/lib/utils";
 import { priceHistory } from "@/lib/history";
 import { PlatformMark } from "./PlatformMark";
+import { OrderLogButton } from "./OrderLogButton";
 import { PriceSparkline } from "./PriceSparkline";
 
 interface DrilldownSheetProps {
@@ -15,6 +16,7 @@ interface DrilldownSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   city?: City;
+  comparison?: Comparison | null;
 }
 
 const SCORE_LABELS: Array<{ key: keyof Quote["scoreParts"]; label: string }> = [
@@ -24,7 +26,7 @@ const SCORE_LABELS: Array<{ key: keyof Quote["scoreParts"]; label: string }> = [
   { key: "transparency", label: "Fee clarity" },
 ];
 
-export function DrilldownSheet({ quote, dish, open, onOpenChange, city }: DrilldownSheetProps) {
+export function DrilldownSheet({ quote, dish, open, onOpenChange, city, comparison }: DrilldownSheetProps) {
   if (!quote) return null;
   const platform = getPlatform(quote.platformId);
   const link = city ? orderLink(quote.platformId, dish.name, city) : null;
@@ -118,6 +120,12 @@ export function DrilldownSheet({ quote, dish, open, onOpenChange, city }: Drilld
               {formatRupees(quote.total)}
             </span>
           </div>
+
+          {comparison && (
+            <div className="mt-3 grid gap-2">
+              <OrderLogButton comparison={comparison} platformId={quote.platformId} />
+            </div>
+          )}
 
           <h4 className="mono-label mt-7">Offers checked</h4>
           <ul className="mt-2 space-y-1.5">

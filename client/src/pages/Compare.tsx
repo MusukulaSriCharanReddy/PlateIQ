@@ -12,6 +12,9 @@ import { LiveSettingsSheet } from "@/components/compare/LiveSettingsSheet";
 import { WatchButton } from "@/components/compare/WatchButton";
 import { ShareBar } from "@/components/compare/ShareBar";
 import { CouponExplorer } from "@/components/compare/CouponExplorer";
+import { CompareTools } from "@/components/compare/CompareTools";
+import { ShareCardButton } from "@/components/compare/ShareCardButton";
+import { SponsoredSlot } from "@/components/compare/SponsoredSlot";
 import { LedgerTable } from "@/components/compare/LedgerTable";
 import { PlatformCard } from "@/components/compare/PlatformCard";
 import { DrilldownSheet } from "@/components/compare/DrilldownSheet";
@@ -23,6 +26,7 @@ import NotFound from "@/pages/NotFound";
 import { useComparison } from "@/hooks/useComparison";
 import { applyFilters, cheapestOf, countActiveFilters, DEFAULT_FILTERS } from "@/lib/compare";
 import { loadLocation, saveLocation } from "@/lib/prefs";
+import { useI18n } from "@/lib/i18n";
 import { priceHistory } from "@/lib/history";
 import { getDish, DISHES } from "@shared/catalogue/dishes";
 import { CITIES, getCity } from "@shared/catalogue/cities";
@@ -37,6 +41,7 @@ function initialQuery(): URLSearchParams {
 export default function Compare() {
   const params = useParams<{ dishId: string }>();
   const [, navigate] = useLocation();
+  const { t } = useI18n();
 
   const dish = getDish(params.dishId ?? "");
   const stored = useMemo(() => loadLocation(), []);
@@ -186,6 +191,13 @@ export default function Compare() {
                   current={comparison?.winner.total ?? dish.basePrice}
                 />
                 {comparison && <ShareBar comparison={comparison} />}
+                {comparison && <ShareCardButton comparison={comparison} />}
+                <Link
+                  href={`/restaurants/${dish.id}?city=${city.id}&area=${encodeURIComponent(area)}`}
+                  className="btn btn-ghost py-1.5"
+                >
+                  Restaurant board
+                </Link>
               </div>
             </div>
 
@@ -318,12 +330,12 @@ export default function Compare() {
                   <Reveal>
                     <div className="flex flex-wrap items-end justify-between gap-3">
                       <div>
-                        <p className="mono-label">Line by line</p>
+                        <p className="mono-label">{t("compare.lineByLine")}</p>
                         <h2 id="ledger-heading" className="font-display text-2xl font-bold tracking-[-0.02em] sm:text-[28px]">
-                          The ledger
+                          {t("compare.theLedger")}
                         </h2>
                         <p className="mt-0.5 text-[12px] text-ink-mute">
-                          Every fee, side by side. Tap a column for the full bill.
+                          {t("compare.ledgerHint")}
                         </p>
                       </div>
                       <CostLegend />
@@ -358,7 +370,7 @@ export default function Compare() {
                   </div>
 
                   <p className="mono-label mt-4 leading-relaxed">
-                    Simulated quotes · sorted by {filters.sort} · generated{" "}
+                    {t("compare.simulatedQuotes")} · sorted by {filters.sort} · generated{" "}
                     {new Date(comparison.generatedAt).toLocaleTimeString("en-IN", {
                       hour: "2-digit",
                       minute: "2-digit",
@@ -367,6 +379,18 @@ export default function Compare() {
                 </section>
 
                 <CouponExplorer quotes={visibleQuotes} />
+
+                <CompareTools
+                  comparison={comparison}
+                  dish={dish}
+                  city={city}
+                  area={area}
+                  quantity={quantity}
+                  addOns={addOns}
+                  onApplyAddOn={setAddOns}
+                />
+
+                <SponsoredSlot comparison={comparison} />
               </>
             )}
 
@@ -425,7 +449,14 @@ export default function Compare() {
         </div>
       </div>
 
-      <DrilldownSheet quote={selected} dish={dish} city={city} open={sheetOpen} onOpenChange={setSheetOpen} />
+      <DrilldownSheet
+        quote={selected}
+        dish={dish}
+        city={city}
+        comparison={comparison}
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+      />
       <LiveSettingsSheet
         open={settingsOpen}
         onOpenChange={setSettingsOpen}

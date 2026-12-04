@@ -2,7 +2,7 @@ import type { DishCategory, PlatformId, PlatformProvider, Quote, QuoteInput } fr
 import { between, pick, seeded } from "../lib/rng";
 import { buildQuote, type PricingSpec, type ProviderMeta } from "../engine/pricing";
 
-const RESTAURANTS: Record<PlatformId, string[]> = {
+export const RESTAURANTS: Record<PlatformId, string[]> = {
   zomato: [
     "Dum Pukht Lane",
     "Tandoor Theory",

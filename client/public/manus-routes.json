@@ -1,8 +1,36 @@
 {
   "routes": [
-    { "path": "/", "title": "PlateIQ — Compare food prices across delivery apps" },
-    { "path": "/compare/:dishId", "title": "Price comparison — PlateIQ" },
-    { "path": "/watchlist", "title": "Your price watchlist — PlateIQ" },
-    { "path": "/404", "title": "Page not found — PlateIQ" }
+    {
+      "path": "/",
+      "title": "PlateIQ \u2014 Compare food prices across delivery apps"
+    },
+    {
+      "path": "/compare/:dishId",
+      "title": "Price comparison \u2014 PlateIQ"
+    },
+    {
+      "path": "/watchlist",
+      "title": "Your price watchlist \u2014 PlateIQ"
+    },
+    {
+      "path": "/savings",
+      "title": "Your monthly savings receipt \u2014 PlateIQ"
+    },
+    {
+      "path": "/freshness",
+      "title": "How fresh is the ledger? \u2014 PlateIQ"
+    },
+    {
+      "path": "/kitchen",
+      "title": "Kitchen pricing desk \u2014 PlateIQ"
+    },
+    {
+      "path": "/restaurants/:dishId",
+      "title": "Restaurants compared \u2014 PlateIQ"
+    },
+    {
+      "path": "/404",
+      "title": "Page not found \u2014 PlateIQ"
+    }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "name": "PlateIQ — Every rupee, accounted for",
+  "short_name": "PlateIQ",
+  "description": "Compare the real landed cost of a dish across Zomato, Swiggy, EatSure, ONDC and brand-direct apps.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f3ea",
+  "theme_color": "#16130d",
+  "categories": ["food", "shopping", "utilities"],
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Watchlist", "url": "/watchlist" },
+    { "name": "Monthly savings", "url": "/savings" },
+    { "name": "Kitchen desk", "url": "/kitchen" }
+  ]
+}

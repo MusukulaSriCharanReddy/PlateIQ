@@ -64,3 +64,10 @@
 - [x] Features: price watchlist page with targets and 14-day sparklines, coupon explorer across
       platforms, share/WhatsApp/CSV export, deep links that open the dish in each app.
 - [x] 7 new tests for the ONDC adapter and source merging (27 total), typecheck clean, build verified.
+- [x] Timing curve, deal-stack cart ladder, split bill with first-order coupon swaps.
+- [x] Crowd price reports with confidence scoring; receipt parser + in-browser OCR.
+- [x] Order log with monthly receipt, savings vs priciest, overpay and streaks.
+- [x] Browser price alerts (once per watch per day), PWA manifest + offline shell + install prompt.
+- [x] Shareable 1080×1350 verdict cards, restaurant board, kitchen pricing desk, data freshness page.
+- [x] Four-language UI (English/Hindi/Telugu/Tamil), UTM attribution, labelled sponsored slot.
+- [x] 50 tests passing (engine + receipt parser), typecheck clean, production build verified.

@@ -14,6 +14,7 @@ import {
   type LiveSettings,
 } from "@/lib/live";
 import { notifyLiveChanged } from "@/hooks/useComparison";
+import { ReceiptScan } from "./ReceiptScan";
 
 interface LiveSettingsSheetProps {
   open: boolean;
@@ -184,6 +185,10 @@ export function LiveSettingsSheet({ open, onOpenChange, dish, city, area }: Live
               Open the app, see the final payable amount at checkout, and type it here. A checked
               price always beats the simulated one and is labelled with when you entered it.
             </p>
+
+            <div className="mt-3">
+              <ReceiptScan dish={dish} city={city} area={area} />
+            </div>
 
             <div className="mt-3 space-y-2">
               {PLATFORMS.map((platform) => (

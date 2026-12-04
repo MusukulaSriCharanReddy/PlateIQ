@@ -21,6 +21,20 @@ The menu price is a rumour. A ₹320 biryani can land at ₹250 on one app and �
 - **Coupon explorer** — every code across every platform, whether it applied, what it saved, and how much more you would need to add to unlock it.
 - **Share and export** — copy the link, send it on WhatsApp, or download the ledger as CSV.
 - **Open in app** — from any bill, jump straight to that dish on Zomato, Swiggy, EatSure or a buyer app on ONDC.
+- **Timing curve** — the same cart priced at every hour of the day, with lunch/dinner surge bands and the cheapest window to order.
+- **Deal-stack explorer** — a ladder of "add ₹10 more" carts per platform, the best cart overall, and the next coupon tier with its real net cost.
+- **Split bill** — 2–6 people, per-head totals per platform, and a first-order coupon modelled as a *replacement* for the current offer, not a stack.
+- **Crowd prices** — report what you actually paid; medians, ranges and confidence per platform, with seeded samples clearly labelled.
+- **Receipt scanner** — paste a receipt or upload a screenshot (OCR in the browser) and PlateIQ extracts the line items and payable total.
+- **Monthly receipt** — log "I ordered here" and see spend, savings vs the priciest app, money left on the table and a cheapest-choice streak.
+- **Browser price alerts** — the watchlist fires a notification (once per watch per day) when a dish hits your target.
+- **Data freshness page** — how much of the ledger is simulated, live or checked, per platform, from what's stored on your device.
+- **Kitchen desk** — for restaurants: fee load per platform, the price ladder and the cut needed to be cheapest.
+- **Restaurant board** — every kitchen that delivers a dish, with its platform rows and cheapest price.
+- **Verdict card** — a 1080×1350 PNG for WhatsApp, via the Web Share API or download.
+- **Installable PWA** — manifest, offline shell cache and an install prompt.
+- **Four languages** — English, हिन्दी, తెలుగు and தமிழ் for navigation and the main comparison labels.
+- **Attribution** — outbound order links carry UTM/affiliate parameters; a clearly labelled sponsored slot never changes the ranking.
 - **Mobile-first** — sticky comparison bar, ranked cards below 1280 px, receipt-style ledger above.
 
 ## Stack
@@ -33,7 +47,7 @@ React 19 · TypeScript · Vite · Tailwind CSS 4 · wouter · framer-motion · V
 pnpm install
 pnpm dev:static     # http://localhost:3000
 pnpm check          # typecheck
-pnpm test           # 27 unit tests
+pnpm test           # 50 unit tests
 pnpm build:static   # static build in dist/public
 ```
 
@@ -47,13 +61,20 @@ shared/
   engine/scoring.ts      Value score (price 55 / ETA 20 / rating 15 / clarity 10)
   providers/             One adapter per platform + the aggregator
   sources/               ONDC/Beckn adapter, external quote factory, source merging
+  engine/time.ts         Hourly surge model and the price curve
+  engine/cart.ts         Coupon thresholds, cart ladder, next unlock
+  engine/split.ts        Per-head totals and first-order coupon swaps
+  engine/reports.ts      Crowd reports: median, confidence, plausibility
+  engine/restaurant.ts   Restaurant directory across platforms
   lib/                   Deterministic RNG, INR formatting
 client/src/
-  pages/                 Home (search), Compare (the ledger), Watchlist
+  pages/                 Home, Compare, Watchlist, Savings, Freshness, Kitchen, Restaurants
   components/compare/    Verdict, ledger, cards, filters, calculator, drilldown,
                          source strip, live settings, coupons, sparkline, watch
   components/site/       Wordmark, header, city picker, dish search, sample receipt
-  lib/                   Live settings, manual prices, snapshots, watchlist
+  lib/                   Live settings, manual prices, snapshots, watchlist,
+                         reports, orders, alerts, receipt parser, share card,
+                         freshness, i18n
 ```
 
 ## Live data
@@ -73,6 +94,10 @@ const request = buildOndcSearch({
 ```
 
 **Closed apps.** Zomato, Swiggy and EatSure publish no consumer API. Live prices from them need a merchant or partner agreement (or an affiliate feed); `shared/providers/*.ts` is the swap-in point — replace `fetchQuote` and pricing, scoring, ranking and the UI stay unchanged. Until then the honest route is the one built into the app: check the checkout total yourself and enter it. Scraping those apps is not a viable route — they block it and require agreements.
+
+## Privacy and storage
+
+There is no account and no server. Settings, checked prices, watchlist, order log, crowd reports and price snapshots live in this browser's `localStorage`; the ONDC gateway is called directly from the browser only when you enable it. Clearing site data clears all of it.
 
 ## Design
 

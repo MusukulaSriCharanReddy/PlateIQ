@@ -109,3 +109,36 @@ export function loadSnapshots(dishId: string, cityId: string, area: string, plat
   const store = read<SnapshotStore>(SNAPSHOT_KEY, {});
   return store[`${locationKey(dishId, cityId, area)}|${platformId}`] ?? [];
 }
+
+export interface ManualStats {
+  /** Number of platform prices the user has checked. */
+  entries: number;
+  /** Number of dish/location combinations those prices belong to. */
+  locations: number;
+}
+
+export function manualStats(): ManualStats {
+  const store = read<ManualStore>(MANUAL_KEY, {});
+  let entries = 0;
+  let locations = 0;
+  for (const map of Object.values(store)) {
+    const count = Object.keys(map).length;
+    if (count > 0) {
+      locations += 1;
+      entries += count;
+    }
+  }
+  return { entries, locations };
+}
+
+export interface SnapshotStats {
+  points: number;
+  series: number;
+}
+
+export function snapshotStats(): SnapshotStats {
+  const store = read<SnapshotStore>(SNAPSHOT_KEY, {});
+  const series = Object.keys(store).length;
+  const points = Object.values(store).reduce((sum, entries) => sum + entries.length, 0);
+  return { points, series };
+}

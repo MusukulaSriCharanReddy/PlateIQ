@@ -275,6 +275,7 @@ export default function Home() {
             </StaggerItem>
           ))}
         </Stagger>
+
       </section>
 
       {/* ---------------- Features ---------------- */}
@@ -325,6 +326,24 @@ export default function Home() {
             </StaggerItem>
           ))}
         </Stagger>
+
+        <div className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { href: "/savings", title: "Monthly receipt", body: "What you spent, saved and left on the table.", accent: "border-l-teal" },
+            { href: "/freshness", title: "Data freshness", body: "How much of the ledger is live, checked or simulated.", accent: "border-l-indigo" },
+            { href: "/kitchen", title: "Kitchen desk", body: "For restaurants: fee load and where you sit on the ladder.", accent: "border-l-saffron" },
+            { href: `/restaurants/${heroSample.dish.id}?city=${city.id}&area=${encodeURIComponent(area)}`, title: "Restaurant board", body: "Every kitchen that delivers the dish, compared.", accent: "border-l-chili" },
+          ].map((tool) => (
+            <Link
+              key={tool.href}
+              href={tool.href}
+              className={`hover-lift border border-rule border-l-[3px] bg-paper-2 p-3.5 ${tool.accent}`}
+            >
+              <p className="font-display text-base font-semibold">{tool.title}</p>
+              <p className="mt-0.5 text-[11px] leading-snug text-ink-mute">{tool.body}</p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* ---------------- How it works ---------------- */}

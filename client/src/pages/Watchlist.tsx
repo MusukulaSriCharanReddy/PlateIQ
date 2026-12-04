@@ -14,6 +14,7 @@ import { getPlatform } from "@shared/catalogue/platforms";
 import { formatRupees } from "@shared/lib/format";
 import { priceHistory } from "@/lib/history";
 import { loadWatches, removeWatch, type Watch } from "@/lib/watchlist";
+import { alertPermission, evaluateWatches, notifyDueAlerts, requestAlertPermission, alertsSupported } from "@/lib/alerts";
 
 interface Row {
   watch: Watch;
@@ -45,6 +46,8 @@ function buildRows(watches: Watch[]): Row[] {
 
 export default function Watchlist() {
   const [watches, setWatches] = useState<Watch[]>([]);
+  const [permission, setPermission] = useState(() => alertPermission());
+  const [hits, setHits] = useState(0);
 
   useEffect(() => {
     setWatches(loadWatches());
@@ -54,7 +57,11 @@ export default function Watchlist() {
   }, []);
 
   const rows = useMemo(() => buildRows(watches), [watches]);
-  const hits = rows.filter((row) => row.delta <= 0).length;
+
+  useEffect(() => {
+    setHits(evaluateWatches().length);
+    void notifyDueAlerts();
+  }, [watches]);
 
   return (
     <div className="min-h-screen">
@@ -85,9 +92,31 @@ export default function Watchlist() {
           </div>
         ) : (
           <>
-            <p className="mono-label mt-6">
-              {rows.length} watched · {hits} at or below target
-            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
+              <p className="mono-label">
+                {rows.length} watched · {hits} at or below target
+              </p>
+              {alertsSupported() && permission !== "granted" && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const granted = await requestAlertPermission();
+                    setPermission(alertPermission());
+                    if (granted) await notifyDueAlerts();
+                  }}
+                  className="btn btn-outline py-1.5"
+                >
+                  <BellRing className="h-3 w-3" aria-hidden />
+                  Enable price alerts
+                </button>
+              )}
+              {permission === "granted" && (
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-teal">
+                  <BellRing className="h-3 w-3" aria-hidden />
+                  Alerts on — checked when you open PlateIQ
+                </span>
+              )}
+            </div>
 
             <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {rows.map((row, index) => {

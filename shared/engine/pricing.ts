@@ -8,6 +8,7 @@ import type {
   RejectedOffer,
 } from "../domain";
 import { between, pick, rupees, seeded } from "../lib/rng";
+import { peakFactor, peakLabel } from "./peaks";
 
 export const GST_FOOD = 0.05;
 export const GST_DELIVERY = 0.18;
@@ -133,9 +134,24 @@ export function buildQuote(
   const deliveryBeforeOffers = thresholdWaived ? 0 : deliveryRaw;
 
   const surgeRoll = random();
-  const surge =
-    spec.surgeMax > 0 && surgeRoll > 0.55 ? rupees(spec.surgeMax * (0.5 + random() * 0.5)) : 0;
-  const surgeReason = surge > 0 ? pick(random, SURGE_REASONS) : undefined;
+  // With an hour supplied, surge is a function of demand at that hour rather
+  // than a dice roll, so the hourly curve is stable and explainable.
+  const timed = input.hour !== undefined;
+  const timedFactor = timed ? peakFactor(input.hour as number) : 0;
+  const surge = timed
+    ? spec.surgeMax > 0 && timedFactor > 0
+      ? rupees(spec.surgeMax * timedFactor)
+      : 0
+    : spec.surgeMax > 0 && surgeRoll > 0.55
+      ? rupees(spec.surgeMax * (0.5 + random() * 0.5))
+      : 0;
+  const surgeReason = timed
+    ? surge > 0
+      ? peakLabel(input.hour as number)
+      : undefined
+    : surge > 0
+      ? pick(random, SURGE_REASONS)
+      : undefined;
 
   const { applied, rejected } = chooseBestOffer(spec.offers, cart, deliveryBeforeOffers);
 
