@@ -43,7 +43,7 @@ export function MobileMenu({ watched }: MobileMenuProps) {
           side="right"
           className="w-[86%] gap-0 border-l-2 border-ink bg-paper-2 p-0 sm:max-w-sm"
         >
-          <SheetHeader className="shrink-0 border-b border-rule px-5 pb-4 pt-5 text-left">
+          <SheetHeader className="shrink-0 border-b border-rule px-5 pb-4 pr-12 pt-5 text-left">
             <p className="mono-label">PlateIQ · index</p>
             <SheetTitle className="font-display text-2xl font-extrabold tracking-[-0.02em]">
               Where do you want to go?
@@ -54,7 +54,7 @@ export function MobileMenu({ watched }: MobileMenuProps) {
             </SheetDescription>
           </SheetHeader>
 
-          <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-2 py-2">
+          <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-2 pb-6 pt-2">
             <ul>
               {LINKS.map((link, index) => (
                 <li key={link.href} className="border-b border-dashed border-rule last:border-0">
@@ -89,7 +89,7 @@ export function MobileMenu({ watched }: MobileMenuProps) {
               ))}
             </ul>
 
-            <div className="mt-2 px-3">
+            <div className="mt-3 border-t border-dashed border-rule px-3 pt-3">
               <a
                 href="/#how"
                 onClick={() => setOpen(false)}
