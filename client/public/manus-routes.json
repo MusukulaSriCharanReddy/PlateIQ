@@ -1,0 +1,7 @@
+{
+  "routes": [
+    { "path": "/", "title": "PlateIQ — Compare food prices across delivery apps" },
+    { "path": "/compare/:dishId", "title": "Price comparison — PlateIQ" },
+    { "path": "/404", "title": "Page not found — PlateIQ" }
+  ]
+}
