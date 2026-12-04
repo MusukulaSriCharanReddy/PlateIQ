@@ -48,4 +48,4 @@
 - [x] `public/manus-routes.json`, per-page titles, favicon, OG metadata, project `logoUrl`.
 - [x] Typecheck clean (`pnpm check`), 19 unit tests green, dev server declared and serving,
       static build verified.
-- [ ] Checkpoint pushed to `origin/main`.
+- [x] Checkpoint pushed to `origin/main` (20a7599).
