@@ -277,6 +277,56 @@ export default function Home() {
         </Stagger>
       </section>
 
+      {/* ---------------- Features ---------------- */}
+      <section className="container section">
+        <Reveal>
+          <p className="mono-label">Beyond a price check</p>
+          <h2 className="section-title max-w-xl">
+            Real data when you have it, real follow-through when you don't.
+          </h2>
+        </Reveal>
+
+        <Stagger className="mt-6 grid gap-3 md:grid-cols-3">
+          {[
+            {
+              title: "Live where it's open",
+              body: "Point PlateIQ at an ONDC gateway and that column becomes a real Beckn search. For the closed apps, type the checkout amount you see and it wins over the simulation.",
+              href: `/compare/${heroSample.dish.id}?city=${city.id}&area=${encodeURIComponent(area)}`,
+              cta: "Connect data",
+              accent: "text-teal",
+            },
+            {
+              title: "A watchlist that remembers",
+              body: "Set the price you'd happily pay. PlateIQ keeps a 14-day line per platform and tells you the moment the cheapest bill crosses your number.",
+              href: "/watchlist",
+              cta: "Open watchlist",
+              accent: "text-indigo",
+            },
+            {
+              title: "Every coupon, explained",
+              body: "All the codes across all five platforms, which one was applied, and exactly how much more you'd need to add to unlock the rest.",
+              href: `/compare/${heroSample.dish.id}?city=${city.id}&area=${encodeURIComponent(area)}`,
+              cta: "See coupons",
+              accent: "text-saffron",
+            },
+          ].map((feature) => (
+            <StaggerItem key={feature.title}>
+              <Link
+                href={feature.href}
+                className="hover-lift group flex h-full flex-col rounded-md border border-rule bg-paper-2 p-5"
+              >
+                <h3 className="font-display text-xl font-semibold leading-tight">{feature.title}</h3>
+                <p className="section-intro mt-2 flex-1">{feature.body}</p>
+                <span className={`mono-label mt-4 inline-flex items-center gap-1 ${feature.accent}`}>
+                  {feature.cta}
+                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </span>
+              </Link>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </section>
+
       {/* ---------------- How it works ---------------- */}
       <section id="how" className="scroll-mt-20 border-y border-rule bg-paper-2/70">
         <div className="container section">

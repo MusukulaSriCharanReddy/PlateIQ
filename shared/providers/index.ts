@@ -25,7 +25,7 @@ export interface ComparisonResult {
   failures: PlatformId[];
 }
 
-function assemble(input: QuoteInput, quotes: Quote[]): Comparison {
+export function assemble(input: QuoteInput, quotes: Quote[]): Comparison {
   const scored = rankByCheapest(applyScores(quotes));
   const winner = scored[0];
   const priciest = scored[scored.length - 1];

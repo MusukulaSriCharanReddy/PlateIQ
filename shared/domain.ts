@@ -126,6 +126,19 @@ export interface Quote {
 
   score: number;
   scoreParts: ScoreParts;
+
+  /** Where this price came from: our simulation, a live network, or the user. */
+  source?: QuoteSource;
+  /** Human-readable provenance, e.g. the ONDC seller id. */
+  sourceNote?: string;
+}
+
+export type QuoteSource = "simulated" | "live" | "manual";
+
+export interface SourceStatus {
+  platformId: PlatformId;
+  mode: QuoteSource;
+  note?: string;
 }
 
 export interface Comparison {

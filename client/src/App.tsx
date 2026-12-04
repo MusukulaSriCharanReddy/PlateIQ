@@ -10,6 +10,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 
 const Compare = lazy(() => import("./pages/Compare"));
+const Watchlist = lazy(() => import("./pages/Watchlist"));
 
 function Router() {
   return (
@@ -26,6 +27,19 @@ function Router() {
           }
         >
           <Compare />
+        </Suspense>
+      </Route>
+      <Route path={"/watchlist"}>
+        <Suspense
+          fallback={
+            <div className="flex min-h-screen items-center justify-center">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-mute">
+                Loading your watchlist…
+              </p>
+            </div>
+          }
+        >
+          <Watchlist />
         </Suspense>
       </Route>
       <Route path={"/404"} component={NotFound} />

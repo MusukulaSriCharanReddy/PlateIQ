@@ -1,8 +1,10 @@
 import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Bell } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { Wordmark } from "./Wordmark";
 import { CityPicker } from "./CityPicker";
+import { loadWatches } from "@/lib/watchlist";
 import type { City } from "@shared/domain";
 
 interface SiteHeaderProps {
@@ -22,6 +24,14 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
+  const [watched, setWatched] = useState(0);
+
+  useEffect(() => {
+    const refresh = () => setWatched(loadWatches().length);
+    refresh();
+    window.addEventListener("storage", refresh);
+    return () => window.removeEventListener("storage", refresh);
+  }, []);
 
   return (
     <header className="sticky top-0 z-30 border-b border-rule bg-paper/85 backdrop-blur-md">
@@ -44,6 +54,18 @@ export function SiteHeader({
 
         <div className="ml-auto flex items-center gap-2">
           <nav aria-label="Main" className="hidden items-center gap-5 sm:flex">
+            <Link
+              href="/watchlist"
+              className="underline-sweep inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft transition-colors hover:text-ink"
+            >
+              <Bell className="h-3.5 w-3.5" aria-hidden />
+              Watchlist
+              {watched > 0 && (
+                <span className="rounded-full bg-teal px-1.5 py-0.5 text-[9px] leading-none text-paper-2">
+                  {watched}
+                </span>
+              )}
+            </Link>
             <a
               href="/#how"
               className="underline-sweep font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft transition-colors hover:text-ink"

@@ -7,6 +7,11 @@ import { DishSearch } from "@/components/site/DishSearch";
 import { Reveal } from "@/components/motion/Reveal";
 import { VegMark } from "@/components/ui/veg-mark";
 import { VerdictCard } from "@/components/compare/VerdictCard";
+import { SourceStrip } from "@/components/compare/SourceStrip";
+import { LiveSettingsSheet } from "@/components/compare/LiveSettingsSheet";
+import { WatchButton } from "@/components/compare/WatchButton";
+import { ShareBar } from "@/components/compare/ShareBar";
+import { CouponExplorer } from "@/components/compare/CouponExplorer";
 import { LedgerTable } from "@/components/compare/LedgerTable";
 import { PlatformCard } from "@/components/compare/PlatformCard";
 import { DrilldownSheet } from "@/components/compare/DrilldownSheet";
@@ -18,6 +23,7 @@ import NotFound from "@/pages/NotFound";
 import { useComparison } from "@/hooks/useComparison";
 import { applyFilters, cheapestOf, countActiveFilters, DEFAULT_FILTERS } from "@/lib/compare";
 import { loadLocation, saveLocation } from "@/lib/prefs";
+import { priceHistory } from "@/lib/history";
 import { getDish, DISHES } from "@shared/catalogue/dishes";
 import { CITIES, getCity } from "@shared/catalogue/cities";
 import { PLATFORMS } from "@shared/catalogue/platforms";
@@ -53,6 +59,7 @@ export default function Compare() {
   const [filters, setFilters] = useState<Filters>({ ...DEFAULT_FILTERS });
   const [selected, setSelected] = useState<Quote | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   // Keep the location in the URL so comparisons are shareable.
   useEffect(() => {
@@ -73,7 +80,7 @@ export default function Compare() {
     };
   }, [dish]);
 
-  const { comparison, loading, error } = useComparison({
+  const { comparison, loading, error, statuses, notices } = useComparison({
     dish: dish ?? null,
     city,
     area,
@@ -170,6 +177,16 @@ export default function Compare() {
                 {quantity} {quantity === 1 ? "portion" : "portions"} ·{" "}
                 {PLATFORMS.length} platforms · fees, surge, GST and coupons included
               </p>
+
+              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                <WatchButton
+                  dish={dish}
+                  city={city}
+                  area={area}
+                  current={comparison?.winner.total ?? dish.basePrice}
+                />
+                {comparison && <ShareBar comparison={comparison} />}
+              </div>
             </div>
 
             <DishSearch
@@ -185,6 +202,12 @@ export default function Compare() {
       </section>
 
       <div className="container section-tight">
+        {comparison && (
+          <div className="mb-4">
+            <SourceStrip statuses={statuses} notices={notices} onOpenSettings={() => setSettingsOpen(true)} />
+          </div>
+        )}
+
         <div className="grid gap-6 lg:grid-cols-[272px_minmax(0,1fr)] lg:items-start">
           {/* ---------- Rail ---------- */}
           <aside
@@ -326,6 +349,7 @@ export default function Compare() {
                             rank={priceRank.get(quote.platformId) ?? index + 1}
                             isWinner={quote.platformId === winner.platformId}
                             maxBar={maxBar}
+                            history={priceHistory(dish.id, city.id, area, quote.platformId, quote.total)}
                             onSelect={() => openBill(quote)}
                           />
                         </div>
@@ -341,6 +365,8 @@ export default function Compare() {
                     })}
                   </p>
                 </section>
+
+                <CouponExplorer quotes={visibleQuotes} />
               </>
             )}
 
@@ -399,7 +425,14 @@ export default function Compare() {
         </div>
       </div>
 
-      <DrilldownSheet quote={selected} dish={dish} open={sheetOpen} onOpenChange={setSheetOpen} />
+      <DrilldownSheet quote={selected} dish={dish} city={city} open={sheetOpen} onOpenChange={setSheetOpen} />
+      <LiveSettingsSheet
+        open={settingsOpen}
+        onOpenChange={setSettingsOpen}
+        dish={dish}
+        city={city}
+        area={area}
+      />
       <StickyBar
         winner={loading ? undefined : winner}
         saving={priciest && winner ? priciest.total - winner.total : 0}

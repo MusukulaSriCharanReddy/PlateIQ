@@ -6,16 +6,20 @@ import type { Quote } from "@shared/domain";
 import { cn } from "@/lib/utils";
 import { CostBar } from "./CostBar";
 import { PlatformMark } from "./PlatformMark";
+import { PriceSparkline } from "./PriceSparkline";
+import { SourceBadge } from "./SourceStrip";
+import type { HistoryPoint } from "@/lib/history";
 
 interface PlatformCardProps {
   quote: Quote;
   rank: number;
   isWinner: boolean;
   maxBar: number;
+  history?: HistoryPoint[];
   onSelect: () => void;
 }
 
-export function PlatformCard({ quote, rank, isWinner, maxBar, onSelect }: PlatformCardProps) {
+export function PlatformCard({ quote, rank, isWinner, maxBar, history, onSelect }: PlatformCardProps) {
   const platform = getPlatform(quote.platformId);
 
   return (
@@ -53,12 +57,16 @@ export function PlatformCard({ quote, rank, isWinner, maxBar, onSelect }: Platfo
               {formatRupees(quote.total)}
             </span>
           </div>
-          <p className="truncate text-[12px] text-ink-mute">{quote.restaurant}</p>
+          <p className="flex items-center gap-1.5 truncate text-[12px] text-ink-mute">
+            <span className="truncate">{quote.restaurant}</span>
+            <SourceBadge status={{ platformId: quote.platformId, mode: quote.source ?? "simulated", note: quote.sourceNote }} />
+          </p>
         </div>
       </div>
 
-      <div className="mt-3 pl-8">
-        <CostBar quote={quote} max={maxBar} />
+      <div className="mt-3 flex items-center gap-3 pl-8">
+        <CostBar quote={quote} max={maxBar} className="flex-1" />
+        {history && <PriceSparkline points={history} height={26} showDelta={false} />}
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-1.5 pl-8">

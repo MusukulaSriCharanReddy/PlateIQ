@@ -58,3 +58,9 @@
       marquee receipt strip, staggered scroll reveals, spring card hover, animated bars and
       count-ups, scroll-progress header line, page transitions and a dark footer — all
       reduced-motion aware; typecheck clean, 20 tests green, static build verified.
+- [x] Live data layer: Beckn/ONDC search builder + on_search normaliser, gateway settings sheet
+      with connection test, manual "checked price" capture per platform, source merge
+      (checked > live > simulated) and a data-sources strip labelling every quote.
+- [x] Features: price watchlist page with targets and 14-day sparklines, coupon explorer across
+      platforms, share/WhatsApp/CSV export, deep links that open the dish in each app.
+- [x] 7 new tests for the ONDC adapter and source merging (27 total), typecheck clean, build verified.
