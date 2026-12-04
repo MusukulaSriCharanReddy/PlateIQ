@@ -46,6 +46,6 @@
 - [x] Reduced-motion support, visible focus rings, semantic headings, labelled controls,
       `aria-pressed`/`aria-checked` on filters.
 - [x] `public/manus-routes.json`, per-page titles, favicon, OG metadata, project `logoUrl`.
-- [x] Typecheck clean (`pnpm check`), 19 unit tests green, dev server declared and serving,
+- [x] Typecheck clean (`pnpm check`), 20 unit tests green, dev server declared and serving,
       static build verified.
 - [x] Checkpoint pushed to `origin/main` (20a7599).
